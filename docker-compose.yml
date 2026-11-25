@@ -8,11 +8,12 @@ x-build: &build
 services:
   server:
     build: *build
-    # `expo serve` ignores the `URL_PORT` env var, so compose interpolates the
-    # port from .env into this argv (no shell):
-    command: ["./node_modules/.bin/expo", "serve", "build", "--port", "${URL_PORT}"]
+    # The launcher reads URL_PORT from the container env and appends `--port`
+    # (expo serve ignores the env var itself), so no shell interpolation is
+    # needed in this argv.
+    command: ["bun", "./scripts/expo.js", "serve", "build"]
     healthcheck:
-      # wget busybox binary present in node:22-alpine; port interpolated from .env
+      # wget busybox binary present in the bun alpine image; port comes from env
       test: ["CMD", "wget", "-qO-", "http://localhost:${URL_PORT}/api/health"]
       interval: 10s
       timeout: 5s

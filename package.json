@@ -1,24 +1,40 @@
 {
   "private": true,
+  "type": "module",
   "main": "expo-router/entry",
+  "engines": {
+    "bun": ">=1.4.5"
+  },
+  "os": [
+    "linux"
+  ],
   "scripts": {
-    "expo:start": "set -a && . ./.env && set +a && expo start --clear --port $URL_PORT",
-    "expo:start:tunnel": "expo start --clear --tunnel",
-    "expo:build": "expo export --platform web --output-dir build",
-    "expo:serve": "set -a && . ./.env && set +a && expo serve build --port $URL_PORT",
-    "opencode": "set -a && . ./.env && set +a && opencode",
-    "caddy": "caddy run --config Caddyfile --envfile .env",
-    "caddy:trust": "caddy trust",
-    "docker:build": "docker compose build --no-cache",
-    "docker:up": "docker compose up -d",
-    "docker:down": "docker compose down",
-    "docker:logs": "docker compose logs -f",
-    "docker": "npm run docker:build && npm run docker:up && npm run docker:logs",
-    "github:secrets": "set -a && . ./.env && set +a && gh secret set DOT_ENV --repo \"$GH_REPO\" < .env",
-    "github:remote": "set -a && . ./.env && set +a && git remote add origin \"$GH_REPO\"",
-    "github:deploy": "set -a && . ./.env && set +a && npm run github:secrets && git -c \"credential.helper=!gh auth git-credential\" push origin HEAD",
-    "eas:initialize": "set -a && . ./.env && set +a && export EXPO_TOKEN=\"$EAS_TOKEN\" && npx --yes eas-cli init",
-    "eas:deploy": "set -a && . ./.env && set +a && export EXPO_TOKEN=\"$EAS_TOKEN\" && npm run expo:build && npx --yes eas-cli deploy --non-interactive --prod --export-dir build"
+    "bun": "bun ./scripts/bun.js",
+    "bun:test": "bun ./scripts/bun.js test",
+    "caddy": "bun ./scripts/caddy.js run --config Caddyfile",
+    "caddy:trust": "bun ./scripts/caddy.js trust",
+    "docker": "bun run docker:build && bun run docker:up && bun run docker:logs",
+    "docker:build": "bun ./scripts/docker.js compose build --no-cache",
+    "docker:down": "bun ./scripts/docker.js compose down",
+    "docker:logs": "bun ./scripts/docker.js compose logs -f",
+    "docker:up": "bun ./scripts/docker.js compose up -d",
+    "eas:deploy": "bun run expo:build && bun ./scripts/eas.js deploy --non-interactive --prod --export-dir build",
+    "eas:initialize": "bun ./scripts/eas.js init",
+    "expo:build": "bun ./scripts/expo.js export --platform web --output-dir build",
+    "expo:serve": "bun ./scripts/expo.js serve build",
+    "expo:start": "bun ./scripts/expo.js start --clear",
+    "expo:start:tunnel": "bun ./scripts/expo.js start --clear --tunnel",
+    "gh": "bun ./scripts/gh.js",
+    "gh:secrets": "bun ./scripts/gh.js secret set -f ./.env",
+    "git": "bun ./scripts/git.js",
+    "git:push": "bun ./scripts/git.js push origin HEAD",
+    "github:deploy": "bun run gh:secrets && bun run git:push",
+    "github:remote": "bun ./scripts/git.js remote add origin",
+    "opencode": "bun ./scripts/opencode.js",
+    "skill": "bun ./scripts/skill.js"
+  },
+  "allowScripts": {
+    "@opencode/cli": true
   },
   "dependencies": {
     "babel-preset-expo": "~58.0.24",
@@ -33,5 +49,12 @@
     "react-native-web": "^0.21.4",
     "tailwindcss": "^3.4.17",
     "zustand": "^5.1.0"
-  }
+  },
+  "devDependencies": {
+    "@opencode/cli": "^2.4.1",
+    "skills": "^1.9.0"
+  },
+  "trustedDependencies": [
+    "@opencode/cli"
+  ]
 }

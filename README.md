@@ -3,7 +3,7 @@
 [![Expo Hosting deploy](https://img.shields.io/github/actions/workflow/status/yuriusuonly/yuriusuonly/deploy.yml?branch=portfolio&label=Expo%20Hosting%20deploy)](https://github.com/yuriusuonly/yuriusuonly/tree/portfolio)
 [![Expo SDK 58](https://img.shields.io/badge/Expo%20SDK-58-000000?logo=expo&logoColor=white)](https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough.md)
 
-A web-only Expo Router app styled with NativeWind/Tailwind (React Native Web + NativeWind v4 + Tailwind v3, React 19). Static web export with server-rendered API routes; deployable via Expo Hosting (EAS), Node (expo serve) + Caddy, or Docker.
+A web-only Expo Router app styled with NativeWind/Tailwind (React Native Web + NativeWind v4 + Tailwind v3, React 19). Static web export with server-rendered API routes; deployable via Expo Hosting (EAS), Bun (expo serve) + Caddy, or Docker. Bun is the only runtime: install, scripts, tests, CI and containers all use it.
 
 **2D interactive portfolio** — pressing a bento tile expands its "domain" from the exact click point into a themed dimension page (Projects / Awards / Career) with an animated drifting-blob background, pointer-tilted tiles, and a reverse "collapse" when you head home (state via `zustand`, no WebGL). Details in [DESIGN.md](./DESIGN.md).
 
@@ -31,24 +31,25 @@ Docs:
 | `URL_PROXY_PORT` | HTTPS proxy port served by Caddy in local proxy and Docker runtime. |
 | `URL_BASE` | Base URL/path prefix for the app (project-level config value). |
 | `URL_API` | API base/path value for the project (project-level config value). |
-| `EAS_TOKEN` | EAS access token consumed by `eas-cli` (invoked via `npx` by the `eas:*` scripts) — the `eas:initialize`/`eas:deploy` scripts remap it to the `EXPO_TOKEN` env name that `eas-cli` reads from the sourced `.env` (locally and in CI); create at expo.dev → Account settings → Access tokens; keep secret. |
-| `EAS_PROJECT_ID` | Expo Hosting project id printed by `npm run eas:initialize`; consumed by `app.config.js` (`extra.eas.projectId`). |
+| `EAS_TOKEN` | EAS access token consumed by `eas-cli` (invoked via `bun x --bun` by the `eas:*` scripts) — the `eas:initialize`/`eas:deploy` launchers remap it to the `EXPO_TOKEN` env name that `eas-cli` reads (locally and in CI); create at expo.dev → Account settings → Access tokens; keep secret. |
+| `EAS_PROJECT_ID` | Expo Hosting project id printed by `bun run eas:initialize`; consumed by `app.config.js` (`extra.eas.projectId`). |
 | `EAS_PROJECT_SLUG` | Expo/EAS project slug (`yuriusuonly`) — must match the remote project; consumed by `app.config.js` (`expo.slug`). |
-| `GH_REPO` | Exact HTTPS repository URL (`https://github.com/yuriusuonly/yuriusuonly.git`), used by `npm run github:secrets` (gh resolves the URL) and `npm run github:remote`. |
-| `GH_TOKEN` | GitHub PAT used by the `github:secrets` script (`gh` reads it automatically from the sourced environment); keep secret. |
+| `GITHUB_REPOSITORY` | Exact HTTPS repository URL (`https://github.com/yuriusuonly/yuriusuonly.git`), injected by the `gh`/`git` launchers for `github:secrets` and `github:remote`, and read by the GitHub MCP server. |
+| `GITHUB_TOKEN` | GitHub PAT used by the `github:secrets` script (`gh` reads it from the launcher-provided environment), the `git:push` credential helper and the GitHub MCP server; keep secret. |
 
 Notes:
-- Keep `.env` **POSIX-compatible** (simple `KEY=value` lines): every consumer loads it natively — `set -a` sourcing in `expo:start`/`expo:serve`, Caddy's `--envfile` in `caddy`, and Node's `--env-file` in `opencode.json`.
+- Keep `.env` **POSIX-compatible** (simple `KEY=value` lines): the `system/environment.js` launcher helper parses it for every command, Docker Compose interpolates it for ports/build args, and the GitHub MCP server reads its token from the launcher-provided environment.
 - `EXPO_PUBLIC_*` values are bundled into the client — never put secrets there.
 - Docker: `URL_PORT`/`URL_PROXY_PORT` are passed as build args from `.env` via `docker-compose.yml` and consumed as runtime env for the Caddyfile placeholders.
 
 ## Local development
 
 ```bash
-npm ci                    # install deps (no fallback; use lockfile)
-npm run expo:start        # loads .env; runs Expo dev server on $PORT
-npm run expo:start:tunnel # tunnel mode (when LAN access is blocked)
-npm run opencode          # launch OpenCode (loads .env)
+bun install               # install deps from bun.lock
+bun run expo:start        # loads .env; runs Expo dev server on $URL_PORT
+bun run expo:start:tunnel # tunnel mode (when LAN access is blocked)
+bun run opencode          # launch OpenCode (loads .env)
+bun run bun:test          # run the system/ unit tests (Bun test)
 ```
 
 Dev server availability is announced by Expo CLI in the terminal; `URL_PORT` in `.env` controls the port.
@@ -56,8 +57,8 @@ Dev server availability is announced by Expo CLI in the terminal; `URL_PORT` in 
 ## Build & serve (static)
 
 ```bash
-npm run expo:build  # exports to build/ (--platform web, Metro bundler)
-npm run expo:serve  # serves build/ on $URL_PORT (loads .env)
+bun run expo:build  # exports to build/ (--platform web, Metro bundler)
+bun run expo:serve  # serves build/ on $URL_PORT (loads .env)
 ```
 
 `build/` is gitignored/generated — do not edit by hand.
@@ -65,8 +66,8 @@ npm run expo:serve  # serves build/ on $URL_PORT (loads .env)
 ## Local HTTPS (Caddy)
 
 ```bash
-npm run caddy       # run Caddy (proxies https://localhost:$URL_PROXY_PORT -> localhost:$URL_PORT)
-npm run caddy:trust  # trust local CA in system (needed for SW in some browsers)
+bun run caddy       # run Caddy (proxies https://localhost:$URL_PROXY_PORT -> localhost:$URL_PORT)
+bun run caddy:trust  # trust local CA in system (needed for SW in some browsers)
 ```
 
 - Caddyfile admin endpoint stays enabled (`localhost:2019`) because `caddy:trust` needs it; disabling it breaks `caddy:trust`.
@@ -75,28 +76,28 @@ npm run caddy:trust  # trust local CA in system (needed for SW in some browsers)
 ## Deployment (Expo Hosting)
 
 ```bash
-npm run eas:initialize # one-time: link the project; paste the printed Project ID into .env (EAS_PROJECT_ID)
-npm run eas:deploy  # exports the web build locally, then deploys build/ to production (EAS_TOKEN auth)
+bun run eas:initialize # one-time: link the project; paste the printed Project ID into .env (EAS_PROJECT_ID)
+bun run eas:deploy  # exports the web build locally, then deploys build/ to production (EAS_TOKEN auth)
 ```
 
-- **Pipeline:** `npm run eas:deploy` (sourced with `.env`) exports the web build (`npm run expo:build` → `build/`), then runs `eas deploy --non-interactive --prod --export-dir build` via `npx eas-cli` to upload **only the finished build artifact** and publish it to production Expo Hosting — EAS runs no builds, so the Free plan's CI/CD minutes stay untouched.
-- **Automated:** the GitHub Actions workflow `.github/workflows/deploy.yml` runs on push to `portfolio` (or manual dispatch): it restores `.env` from the `DOT_ENV` repository secret, then runs `npm run eas:deploy` — the export runs on the GitHub runner (free for public repositories), and only the artifact is sent to EAS. Nothing is committed or pushed back to the repository. Update/push are manual via `npm run github:deploy` — it refreshes the `DOT_ENV` secret against `$GH_REPO` first, then runs `git -c "credential.helper=!gh auth git-credential" push origin HEAD` — the credential helper — feeds the `GH_TOKEN` in `.env` to git over HTTPS — no SSH key is needed, and `HEAD` pushes the currently checked-out branch to its same-name branch on `origin` with no branch name hardcoded. Configure the remote once with `npm run github:remote` (adds `origin` at the exact `GH_REPO` HTTPS URL; it errors on rerun since `origin` already exists).
-- `eas-cli` (invoked via `npx` by the `eas:*` scripts) authenticates with only the `EAS_TOKEN` access token in `.env` — the scripts remap it to the `EXPO_TOKEN` env name `eas-cli` reads from the sourced environment (no interactive login — create at expo.dev → Account settings → Access tokens); `app.config.js` supplies the linked project via `extra.eas.projectId` (from `EAS_PROJECT_ID` in `.env` — the config is fully env-derived and cannot be written to by the CLI), and its `slug` comes from `EAS_PROJECT_SLUG` in `.env` (must match the remote EAS project). Because the export runs wherever `eas` runs (GitHub runner or this machine) with `.env` restored, no variables need mirroring in the EAS Dashboard environment.
+- **Pipeline:** `bun run eas:deploy` exports the web build (`bun run expo:build` → `build/`), then runs `eas deploy --non-interactive --prod --export-dir build` via `bun x --bun eas-cli` to upload **only the finished build artifact** and publish it to production Expo Hosting — EAS runs no builds, so the Free plan's CI/CD minutes stay untouched.
+- **Automated:** the GitHub Actions workflow `.github/workflows/deploy.yml` runs on push to `portfolio` (or manual dispatch): it restores `.env` from the `DOT_ENV` repository secret, installs with `bun install --frozen-lockfile`, then runs `bun run eas:deploy` — the export runs on the GitHub runner (free for public repositories), and only the artifact is sent to EAS. Nothing is committed or pushed back to the repository. Update/push are manual via `bun run github:deploy` — it refreshes the `DOT_ENV` secret against `$GITHUB_REPOSITORY` first, then runs `bun run git:push`, whose credential helper feeds `$GITHUB_TOKEN` to git over HTTPS — no SSH key is needed, and `HEAD` pushes the currently checked-out branch to its same-name branch on `origin` with no branch name hardcoded. Configure the remote once with `bun run github:remote` (adds `origin` at the exact `GITHUB_REPOSITORY` HTTPS URL; it errors on rerun since `origin` already exists).
+- `eas-cli` (invoked via `bun x --bun` by the `eas:*` launchers) authenticates with only the `EAS_TOKEN` access token in `.env` — the launchers remap it to the `EXPO_TOKEN` env name `eas-cli` reads (no interactive login — create at expo.dev → Account settings → Access tokens); `app.config.js` supplies the linked project via `extra.eas.projectId` (from `EAS_PROJECT_ID` in `.env` — the config is fully env-derived and cannot be written to by the CLI), and its `slug` comes from `EAS_PROJECT_SLUG` in `.env` (must match the remote EAS project). Because the export runs wherever `eas` runs (GitHub runner or this machine) with `.env` restored, no variables need mirroring in the EAS Dashboard environment.
 - `eas.json` pins the CLI version (`cli.version` `>= 27.6.0`, matching the `eas-cli` version used by the `eas:*` scripts) and declares an empty `production` build profile as a guard — no EAS builds run under the artifact-only pipeline.
 - Keep the EAS GitHub integration disconnected while the GitHub Actions workflow is the push trigger (the workflow file's `on.push` would double-run otherwise).
-- The local `web.output: "static"` export still drives the Node/Docker runtime; hosted API routes would need the `server` output mode on Expo Hosting instead.
+- The local `web.output: "static"` export still drives the Bun/Docker runtime; hosted API routes would need the `server` output mode on Expo Hosting instead.
 
 ## Docker
 
 ```bash
-npm run docker:build # compose build (no cache)
-npm run docker:up    # start containers (detached)
-npm run docker:logs  # follow logs
-npm run docker:down  # stop containers
-npm run docker       # full cycle: docker:build && docker:up && docker:logs (stays attached to logs)
+bun run docker:build # compose build (no cache)
+bun run docker:up    # start containers (detached)
+bun run docker:logs  # follow logs
+bun run docker:down  # stop containers
+bun run docker       # full cycle: docker:build && docker:up && docker:logs (stays attached to logs)
 ```
 
-- Two services share one multi-stage image (see `docker-compose.yml`), which defines no CMD — all runtime commands are plain argv arrays in compose: `server` runs `expo serve` with `--port ${URL_PORT}` interpolated from `.env`, and `caddy` is the HTTPS edge (`BACKEND_HOST=server` points the Caddyfile's `{$BACKEND_HOST:localhost}` placeholder at the server service).
+- Two services share one multi-stage Bun image (see `Dockerfile`), which defines no CMD — all runtime commands are plain argv arrays in compose: `server` runs `bun ./scripts/expo.js serve build`, whose launcher adds `--port` from the container's `URL_PORT`, and `caddy` is the HTTPS edge (`BACKEND_HOST=server` points the Caddyfile's `{$BACKEND_HOST:localhost}` placeholder at the server service).
 - `.env` drives everything via compose interpolation (`${URL_PORT}`/`${URL_PROXY_PORT}`) and build args; restart policy is `unless-stopped`.
 - Healthcheck lives on the `server` service and hits `http://localhost:$URL_PORT/api/health` (returns `{status: "ok", timestamp, uptime}`); `caddy` waits for `server` to become healthy via `depends_on` conditions.
 
@@ -124,6 +125,9 @@ npm run docker       # full cycle: docker:build && docker:up && docker:logs (sta
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml
+├── .agents/
+│   └── skills/
+│       └── <18 GitHub workflow skills>/
 ├── Caddyfile
 ├── README.md
 ├── CONTRIBUTING.md
@@ -134,9 +138,35 @@ npm run docker       # full cycle: docker:build && docker:up && docker:logs (sta
 ├── babel.config.js
 ├── metro.config.js
 ├── tailwind.config.js
+├── bunfig.toml
+├── bun.lock
 ├── opencode.json
 ├── package.json
-├── package-lock.json
+├── skills-lock.json
+├── scripts/
+│   ├── bun.js
+│   ├── caddy.js
+│   ├── docker.js
+│   ├── eas.js
+│   ├── expo.js
+│   ├── gh.js
+│   ├── git.js
+│   ├── opencode.js
+│   └── skill.js
+├── system/
+│   ├── argument.js
+│   ├── console.js
+│   ├── date.js
+│   ├── environment.js
+│   ├── io.js
+│   ├── os.js
+│   ├── path.js
+│   ├── process.js
+│   ├── signal.js
+│   └── uri.js
+├── test/
+│   └── system/
+│       └── <10 *.test.js files>
 ├── docker-compose.yml
 ├── Dockerfile
 ├── .dockerignore
@@ -207,7 +237,7 @@ npm run docker       # full cycle: docker:build && docker:up && docker:logs (sta
     └── Outfit-VariableFont_wght.ttf
 ```
 
-`babel.config.js`, `metro.config.js`, `tailwind.config.js` are JavaScript toolchain configs (React Native components use JSX inside `.js` files). The codebase is plain JavaScript with JSDoc-typed interfaces — no `tsconfig.json` or `*.d.ts` files are present or required in this JS-only setup. `node_modules/`, `build/`, `.expo/`, `.git?/`, logs, `.DS_Store` are generated/ignored (see `.gitignore`, `.dockerignore`).
+`babel.config.js`, `metro.config.js`, `tailwind.config.js` are JavaScript toolchain configs (React Native components use JSX inside `.js` files). The codebase is plain JavaScript with JSDoc-typed interfaces — no `tsconfig.json` or `*.d.ts` files are present or required in this JS-only setup. `package.json` scripts call the thin launchers in `scripts/`, which load `.env` and delegate to the `system/*` wrappers around Node built-ins; `test/system/` holds their Bun unit tests. `node_modules/`, `build/`, `.expo/`, `.git?/`, logs, `.DS_Store` are generated/ignored (see `.gitignore`, `.dockerignore`).
 
 ## Troubleshooting
 
