@@ -74,7 +74,7 @@ export {
 | Functions | Arrow functions only in `system/*` and `scripts/*`; `export default function` is used by Expo config modules |
 | Language | Vanilla JavaScript (ESM); no TypeScript files or type annotations |
 | Built-ins | Wrap the corresponding Node built-in rather than reimplementing it; scripts import only from `system/*`, never `node:*` directly |
-| Console | `console.js` exports `info`, `warn`, `error`, `debug`, and `trace`; `error` prints errors, `debug(task, ...args)` times a sync or async task and prints its result with time, and object values use `util.inspect` at unlimited depth |
+| Console | `console.js` exports `info`, `warn`, `error`, `debug`, and `trace`; `error` prints errors, `debug(task, ...args)` times a sync or async task and prints only its elapsed duration, and object values use `util.inspect` at unlimited depth |
 
 ### Return values
 Implementations return only literal data types: object literals, array literals, strings, numbers, booleans, and arrow functions. Class instances, `Date`, `URL`, and stream objects force callers to know a concrete type, so keep return values serializable. Thrown values are the exception: a module with a real failure path defines a private `*Error` factory returning a plain `{ name, message, cause }` object.
