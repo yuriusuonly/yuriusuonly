@@ -10,7 +10,7 @@ Conventions for files, code, documentation, and commits in this repository. Foll
 
 ## Development workflow
 - The app is **web-only** (Expo Router, Metro, static web output with API routes). Do not assume native platforms are configured.
-- Edit source in `src/` and root configs. Do not edit generated artifacts in `build/`, `node_modules/`, or `.expo/`.
+- Edit source in the `app/`, `components/`, `screens/`, `shared/`, `stores/`, and `stylesheets/` folders and in root configs. Do not edit generated artifacts in `build/`, `node_modules/`, or `.expo/`.
 - `package.json` scripts are the single source of truth for tool invocations, but they call thin launchers in `scripts/` — do not put `set -a && . ./.env` or long shell pipelines in `package.json`. Launchers load `.env`, preserve argv order with `rawArguments()`, chdir to the root, and spawn tools through `system/process.js`.
 - Keep `package.json` dependency entries limited to what is actually imported/used in source, root configs, or scripts. List explicitly imported packages even if another package also depends on them. `devDependencies` holds workspace-local tooling (`@opencode/cli`, `skills`).
 - Expo's CLI ignores its port env var, so `scripts/expo.js` appends `--port` from `URL_PORT` for `start`/`serve`. Add similar env-derived arguments in the relevant launcher, not in the script string.
@@ -131,24 +131,24 @@ flowchart TD
 ```
 
 ## Routing & API conventions (Expo Router)
-- File-based routes live in `src/app/`.
+- File-based routes live in `app/`.
 - API/special web routes use the `+api` suffix, e.g. `api/health+api.js` → `/api/health`, `robots.txt+api.js`, `manifest.json+api.js`, `service-worker.js+api.js`. Handlers receive a web `Request` and return a `Response`.
-- Root layout is `src/app/_layout.js`; custom document shell is `src/app/+html.js`.
+- Root layout is `app/_layout.js`; custom document shell is `app/+html.js`.
 
 ### Adding a page/route
-1. Create `src/app/<route>.js` and `export default` the screen component (React Native Web primitives with NativeWind `className`).
+1. Create `app/<route>.js` and `export default` the screen component (React Native Web primitives with NativeWind `className`).
 2. If it should register in the navigator, nothing else is needed — the Stack renders all file routes; use the `+not-found.js` pattern for unmatched routes.
 3. Add the route to the **Routes & endpoints** table in `README.md`.
 
 ### Adding an API route
-1. Create `src/app/<path>+api.js` with `export function GET()` (and other HTTP verbs when needed), receiving a web `Request` and returning a `Response`.
+1. Create `app/<path>+api.js` with `export function GET()` (and other HTTP verbs when needed), receiving a web `Request` and returning a `Response`.
 2. Set a correct `Content-Type` and sensible cache semantics (e.g. `Cache-Control: no-store` for probes like `/api/health`).
 3. Add the endpoint to the **Routes & endpoints** table in `README.md` (and note build/runtime coupling, e.g. the Docker healthcheck).
 
 ## Styling & config
-- Use NativeWind/Tailwind classes (`className`) with React Native Web primitives. Global CSS is `src/stylesheets/global.css` (imported in the layout and wired via `withNativeWind` in `metro.config.js`).
-- Tailwind content scans `src/**/*.{js,jsx,ts,tsx}`; dark mode is `class`-based.
-- Client-visible config comes from `EXPO_PUBLIC_*` vars (see `src/shared/config.js`, `app.config.js`). Keep secrets out of `EXPO_PUBLIC_*`.
+- Use NativeWind/Tailwind classes (`className`) with React Native Web primitives. Global CSS is `stylesheets/global.css` (imported in the layout and wired via `withNativeWind` in `metro.config.js`).
+- Tailwind content scans the `app/`, `components/`, `screens/`, `shared/`, and `stores/` folders (`**/*.{js,jsx,ts,tsx}` under each); dark mode is `class`-based.
+- Client-visible config comes from `EXPO_PUBLIC_*` vars (see `shared/config.js`, `app.config.js`). Keep secrets out of `EXPO_PUBLIC_*`.
 
 ## Verification
 - Run `bun run bun:test` before finishing any change to `system/*` or `scripts/*`; scripts are verified by running them.

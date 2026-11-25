@@ -10,13 +10,13 @@ const config = getDefaultConfig(__dirname);
 
 /**
  * Default Metro config wrapped with NativeWind so Tailwind classes in
- * `src/stylesheets/global.css` are processed by the bundler.
+ * `stylesheets/global.css` are processed by the bundler.
  *
  * @type {import('expo/metro-config').MetroConfig}
  */
 export default withNativeWind(
   config,
   {
-    input: "src/stylesheets/global.css",
+    input: "stylesheets/global.css",
   }
 );

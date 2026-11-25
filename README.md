@@ -20,7 +20,7 @@ Docs:
 
 | Key | Purpose |
 | --- | --- |
-| `EXPO_PUBLIC_TITLE` | App/site title (client-visible). Used for Expo app `name` in `app.config.js`, UI/config (`src/shared/config.js`), document title/meta, and PWA manifest. |
+| `EXPO_PUBLIC_TITLE` | App/site title (client-visible). Used for Expo app `name` in `app.config.js`, UI/config (`shared/config.js`), document title/meta, and PWA manifest. |
 | `EXPO_PUBLIC_DESCRIPTION` | App/site description (client-visible). Used in shared config, HTML meta description, and PWA manifest. |
 | `EXPO_PUBLIC_VERSION` | App version string (client-visible). Used for Expo app `version` in `app.config.js` and exposed via shared config. |
 | `URL_PROTOCOL` | Protocol for the app/service environment (e.g. `http`). |
@@ -105,17 +105,17 @@ bun run docker       # full cycle: docker:build && docker:up && docker:logs (sta
 
 | Route | Source | Purpose |
 | --- | --- | --- |
-| `/` | `src/app/index.js` → `src/screens/root.js` | Home screen: bento-grid portfolio with portal tiles to dimension screens |
-| `/projects` | `src/app/projects/index.js` → `src/screens/projects/projects.js` | Projects dimension screen (project cards + Back portal) |
-| `/awards` | `src/app/awards/index.js` → `src/screens/awards/awards.js` | Awards dimension screen (award cards + Back portal) |
-| `/career` | `src/app/career/index.js` → `src/screens/career/career.js` | Career dimension screen (career cards + Back portal) |
-| `/resume` | `src/app/resume/index.js` → `src/screens/resume/resume.js` | Resume dimension screen (single-page printable curriculum vitae) |
-| `404` (fallback) | `src/app/+not-found.js` | Not-found screen for unmatched routes |
-| document shell | `src/app/+html.js` | Custom HTML document (charset/viewport/meta/manifest link) |
-| `/api/health` | `src/app/api/health+api.js` | JSON `{status, timestamp, uptime}`; `Cache-Control: no-store`; used by Docker healthcheck |
-| `/manifest.json` | `src/app/manifest.json+api.js` | PWA Web App Manifest (name, description, icon) |
-| `/robots.txt` | `src/app/robots.txt+api.js` | robots.txt (allows all user agents) |
-| `/service-worker.js` | `src/app/service-worker.js+api.js` | Minimal PWA service worker; registered on app mount by `src/app/_layout.js` |
+| `/` | `app/index.js` → `screens/root.js` | Home screen: bento-grid portfolio with portal tiles to dimension screens |
+| `/projects` | `app/projects/index.js` → `screens/projects/projects.js` | Projects dimension screen (project cards + Back portal) |
+| `/awards` | `app/awards/index.js` → `screens/awards/awards.js` | Awards dimension screen (award cards + Back portal) |
+| `/career` | `app/career/index.js` → `screens/career/career.js` | Career dimension screen (career cards + Back portal) |
+| `/resume` | `app/resume/index.js` → `screens/resume/resume.js` | Resume dimension screen (single-page printable curriculum vitae) |
+| `404` (fallback) | `app/+not-found.js` | Not-found screen for unmatched routes |
+| document shell | `app/+html.js` | Custom HTML document (charset/viewport/meta/manifest link) |
+| `/api/health` | `app/api/health+api.js` | JSON `{status, timestamp, uptime}`; `Cache-Control: no-store`; used by Docker healthcheck |
+| `/manifest.json` | `app/manifest.json+api.js` | PWA Web App Manifest (name, description, icon) |
+| `/robots.txt` | `app/robots.txt+api.js` | robots.txt (allows all user agents) |
+| `/service-worker.js` | `app/service-worker.js+api.js` | Minimal PWA service worker; registered on app mount by `app/_layout.js` |
 
 ## Project structure (tree)
 
@@ -185,52 +185,54 @@ bun run docker       # full cycle: docker:build && docker:up && docker:logs (sta
 │   ├── lifesaver-icon.png
 │   ├── qcu-icon.png
 │   └── lcc-icon.png
-├── src/
-│   ├── app/
-│   │   ├── _layout.js
-│   │   ├── +html.js
-│   │   ├── +not-found.js
-│   │   ├── index.js
-│   │   ├── api/
-│   │   │   └── health+api.js
-│   │   ├── awards/
-│   │   │   └── index.js
-│   │   ├── career/
-│   │   │   └── index.js
-│   │   ├── projects/
-│   │   │   └── index.js
-│   │   ├── resume/
-│   │   │   └── index.js
-│   │   ├── manifest.json+api.js
-│   │   ├── robots.txt+api.js
-│   │   └── service-worker.js+api.js
-│   ├── shared/
-│   │   ├── config.js
-│   │   └── theme.js
-│   ├── screens/
-│   │   ├── root.js
-│   │   ├── awards/
-│   │   │   ├── awards.js
-│   │   │   └── cs50x.js
-│   │   ├── career/
-│   │   │   ├── career.js
-│   │   │   └── lifesaver-medicords.js
-│   │   ├── resume/
-│   │   │   └── resume.js
-│   │   └── projects/
-│   │       ├── projects.js
-│   │       ├── tiptap.js
-│   │       ├── dino-dash.js
-│   │       ├── superchat.js
-│   │       ├── mojisumi.js
-│   │       └── scheme.js
-│   ├── components/
-│   │   ├── animated-background.js
-│   │   ├── domain-shell.js
-│   │   ├── list.js
-│   │   └── tilt-card.js
-│   └── stylesheets/
-│       └── global.css
+├── app/
+│   ├── _layout.js
+│   ├── +html.js
+│   ├── +not-found.js
+│   ├── index.js
+│   ├── api/
+│   │   └── health+api.js
+│   ├── awards/
+│   │   └── index.js
+│   ├── career/
+│   │   └── index.js
+│   ├── projects/
+│   │   └── index.js
+│   ├── resume/
+│   │   └── index.js
+│   ├── manifest.json+api.js
+│   ├── robots.txt+api.js
+│   └── service-worker.js+api.js
+├── components/
+│   ├── animated-background.js
+│   ├── domain-shell.js
+│   ├── list.js
+│   └── tilt-card.js
+├── screens/
+│   ├── root.js
+│   ├── awards/
+│   │   ├── awards.js
+│   │   └── cs50x.js
+│   ├── career/
+│   │   ├── career.js
+│   │   └── lifesaver-medicords.js
+│   ├── projects/
+│   │   ├── projects.js
+│   │   ├── tiptap.js
+│   │   ├── dino-dash.js
+│   │   ├── superchat.js
+│   │   ├── mojisumi.js
+│   │   ├── paku-paku.js
+│   │   └── scheme.js
+│   └── resume/
+│       └── resume.js
+├── shared/
+│   ├── config.js
+│   └── theme.js
+├── stores/
+│   └── expansion-store.js
+├── stylesheets/
+│   └── global.css
 ├── svg/
 │   └── logo.svg
 └── ttf/
