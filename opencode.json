@@ -1,7 +1,8 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "instructions": [
-    "CONTRIBUTING.md"
+    "CONTRIBUTING.md",
+    "DESIGN.md"
   ],
   "mcp": {
     "servers": {
@@ -12,7 +13,11 @@
           "x",
           "--bun",
           "dribbble-mcp"
-        ]
+        ],
+        "environment": {
+          "DRIBBBLE_CLIENT_ID": "{env:DRIBBBLE_CLIENT_ID}",
+          "DRIBBBLE_CLIENT_SECRET": "{env:DRIBBBLE_CLIENT_SECRET}"
+        }
       },
       "github": {
         "type": "remote",
