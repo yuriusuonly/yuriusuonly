@@ -84,7 +84,6 @@ const RATED_SKILLS = [
   { label: "Docker", rating: 4 },
   { label: "Firebase", rating: 5 },
   { label: "Android/Google Play Store", rating: 5 },
-  { label: "Linux/Unix", rating: 5 },
   { label: "Git/GitHub", rating: 5 },
   { label: "Python", rating: 5 },
   { label: "C/C++", rating: 3 },
