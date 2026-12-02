@@ -166,7 +166,7 @@ export default function ResumeDimension() {
                 </View>
                 <View className="flex-1">
                   <Text className="font-outfit text-xl md:text-2xl font-extrabold text-[#161823]">Jullius Chua Pajanustan</Text>
-                  <Text className="no-print mt-1 font-outfit text-xs md:text-sm font-semibold text-[#161823]/80">Junior Developer</Text>
+                  <Text className="no-print mt-1 font-outfit text-xs md:text-sm font-semibold text-[#161823]/80">Developer</Text>
                   {/* Address and direct contacts: shown only on the printable page */}
                   <Text className="print-only mt-1 font-outfit text-xs md:text-sm text-[#161823]/70">2271 Church Backyard, Barracks Rd, Malaria, Tala, Caloocan City</Text>
                   <View className="print-only mt-1 flex-row flex-wrap items-center">
@@ -183,7 +183,7 @@ export default function ResumeDimension() {
               </View>
 
               <SectionRow
-                label={<Text className="print-only font-outfit text-xs md:text-sm font-semibold text-[#161823]/80">Junior Developer</Text>}
+                label={<Text className="print-only font-outfit text-xs md:text-sm font-semibold text-[#161823]/80">Developer</Text>}
                 className="mt-1"
               >
                 {/* Profile/portfolio links: shown only on the printable page */}
