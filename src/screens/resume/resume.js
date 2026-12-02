@@ -49,7 +49,8 @@ const PRINT_CSS = `
   .resume-paper .resume-divider { margin-top: 0.75rem !important; margin-bottom: 0.75rem !important; padding-top: 0 !important; padding-bottom: 0 !important; }
   .resume-paper .resume-divider + .resume-row { margin-top: 0 !important; }
   .resume-paper .resume-row > .resume-col, .resume-paper .resume-header > .resume-col { width: 12rem !important; padding-right: 2.5rem !important; padding-bottom: 0 !important; }
-  .resume-paper .skills-grid { flex-direction: row !important; gap: 1.5rem !important; }
+  .resume-paper .skills-grid { flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important; gap: 0.05rem !important; max-width: 100% !important; margin-left: 0 !important; margin-right: auto !important; }
+  .resume-paper .skills-grid > * { width: auto !important; }
   .resume-paper .resume-row { margin-top: 0.4rem !important; }
   .resume-paper .resume-row > div:last-child { padding-bottom: 0.4rem !important; }
   .resume-paper .mb-1 { margin-bottom: 0.1rem !important; }
@@ -76,7 +77,7 @@ const CONTACT_LINKS = [
 ];
 
 /**
- * Rated skills rendered as two balanced columns inside the Skills section.
+ * Rated skills rendered as a single centered column inside the Skills section.
  * @type {Array<{ label: string, rating: number }>}
  */
 const RATED_SKILLS = [
@@ -101,9 +102,6 @@ const RATED_SKILLS = [
   { label: "Responsive Design", rating: 5 },
   { label: "iOS/Apple Store Connect", rating: 3 }
 ];
-
-/** Number of rated skills in the left column; the rest go in the right column. */
-const skillColumnSize = Math.ceil(RATED_SKILLS.length / 2);
 
 /**
  * Resume link rendered as a real anchor (`<a href>`) on web so the link stays
@@ -248,17 +246,10 @@ export default function ResumeDimension() {
                 <Text className="font-outfit text-xs md:text-sm leading-snug text-[#161823]">
                   Strong grasp of programming logic, project management, and problem-solving. Experience integrating code into automated build and deployment workflows. Proactive in self-education, as evidenced by completing rigorous external certifications in modern computing.
                 </Text>
-                <View className="skills-grid mb-3 mt-6 flex-col gap-2 md:flex-row md:gap-8">
-                  <View className="flex-1">
-                    {RATED_SKILLS.slice(0, skillColumnSize).map((skill) => (
-                      <ExpertiseRow key={skill.label} label={skill.label} rating={skill.rating} />
-                    ))}
-                  </View>
-                  <View className="flex-1">
-                    {RATED_SKILLS.slice(skillColumnSize).map((skill) => (
-                      <ExpertiseRow key={skill.label} label={skill.label} rating={skill.rating} />
-                    ))}
-                  </View>
+                <View className="skills-grid mb-3 mt-6 flex-col items-start gap-1">
+                  {RATED_SKILLS.map((skill) => (
+                    <ExpertiseRow key={skill.label} label={skill.label} rating={skill.rating} />
+                  ))}
                 </View>
               </SectionRow>
 
