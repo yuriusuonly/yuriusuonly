@@ -29,7 +29,7 @@ const RESUME_THEME = {
 };
 
 const PRINT_CSS = `
-@page { size: Letter; margin: 0.5in; }
+@page { size: Letter; margin: 0.35in; }
 .print-only { display: none !important; }
 @media print {
   html, body, #root, #root > div, #root > div > div { background: #ffffff !important; height: auto !important; overflow: visible !important; }
@@ -42,6 +42,20 @@ const PRINT_CSS = `
   .resume-paper .resume-row, .resume-paper .resume-header { flex-direction: row !important; }
   .resume-paper .resume-header { align-items: flex-end !important; }
   .resume-paper .resume-row > .resume-col, .resume-paper .resume-header > .resume-col { width: 12rem !important; padding-right: 2.5rem !important; padding-bottom: 0 !important; }
+  .resume-paper .resume-row { margin-top: 0.4rem !important; }
+  .resume-paper .resume-row > div:last-child { padding-bottom: 0.4rem !important; }
+  .resume-paper .mb-1 { margin-bottom: 0.1rem !important; }
+  .resume-paper .mt-1 { margin-top: 0.2rem !important; }
+  .resume-paper .mt-2 { margin-top: 0.35rem !important; }
+  .resume-paper .mt-3 { margin-top: 0.4rem !important; }
+  .resume-paper .mt-4 { margin-top: 0.5rem !important; }
+  .resume-paper .leading-snug { line-height: 1.1 !important; }
+  .resume-paper .py-2 { padding-top: 0.25rem !important; padding-bottom: 0.25rem !important; }
+  .resume-paper .text-xs { font-size: 9px !important; }
+  .resume-paper .text-sm { font-size: 10px !important; }
+  .resume-paper .text-base { font-size: 11px !important; }
+  .resume-paper .text-xl { font-size: 14px !important; }
+  .resume-paper .text-2xl { font-size: 16px !important; }
 }
 `;
 
@@ -49,8 +63,20 @@ const CONTACT_LINKS = [
   { label: "Portfolio", url: "https://yuriusuonly.expo.app" },
   { label: "GitHub", url: "https://github.com/yuriusuonly" },
   { label: "LinkedIn", url: "https://linkedin.com/in/yuriusuonly" },
-  { label: "itch.io", url: "https://yuriusuonly.itch.io" },
   { label: "Instagram", url: "https://www.instagram.com/yuriusuonly" }
+];
+
+/**
+ * Rated skills rendered in the printable EXPERTISE section.
+ * @type {Array<{ label: string, rating: number }>}
+ */
+const EXPERTISE = [
+  { label: "Dart/Flutter", rating: 5 },
+  { label: "Java/Kotlin", rating: 3 },
+  { label: "JavaScript/TypeScript", rating: 5 },
+  { label: "React/React Native", rating: 5 },
+  { label: "Non-relational database", rating: 5 },
+  { label: "SQL database", rating: 3 }
 ];
 
 const DIRECT_CONTACTS = [
@@ -123,6 +149,31 @@ function SectionRow({ label, labelClassName = "font-outfit text-xs md:text-sm fo
       <View className={`flex-1 ${divider ? "border-b border-[#161823]/30 pb-3" : "pb-1"}`}>
         {children}
       </View>
+    </View>
+  );
+}
+
+/**
+ * Rated skill row: label, five rating segments, and the numeric score.
+ *
+ * @param {{ label: string, rating: number }} props - Skill props.
+ * @returns {JSX.Element} The expertise row.
+ */
+function ExpertiseRow({ label, rating }) {
+  return (
+    <View className="mb-1 flex-row items-center gap-3">
+      <View className="flex-row items-center gap-2">
+        <View className="flex-row gap-0.5">
+          {[1, 2, 3, 4, 5].map((step) => (
+            <View
+              key={step}
+              className={`h-1.5 w-4 rounded-full ${step <= rating ? "bg-[#161823]" : "bg-[#161823]/20"}`}
+            />
+          ))}
+        </View>
+        <Text className="font-outfit text-[10px] md:text-xs text-[#161823]/60">{rating}/5</Text>
+      </View>
+      <Text className="font-outfit text-xs md:text-sm text-[#161823]">{label}</Text>
     </View>
   );
 }
@@ -203,6 +254,12 @@ export default function ResumeDimension() {
                 <Text className="font-outfit text-xs md:text-sm leading-snug text-[#161823]">
                   Strong grasp of programming logic, project management, and problem-solving. Experience integrating code into automated build and deployment workflows. Proactive in self-education, as evidenced by completing rigorous external certifications in modern computing.
                 </Text>
+              </SectionRow>
+
+              <SectionRow label="EXPERTISE">
+                {EXPERTISE.map((skill) => (
+                  <ExpertiseRow key={skill.label} label={skill.label} rating={skill.rating} />
+                ))}
               </SectionRow>
 
               <SectionRow label="Career">
