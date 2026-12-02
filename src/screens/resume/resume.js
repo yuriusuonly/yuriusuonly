@@ -83,7 +83,7 @@ const RATED_SKILLS = [
   { label: "Node.js/Bun", rating: 5 },
   { label: "Docker", rating: 4 },
   { label: "Firebase", rating: 5 },
-  { label: "Android/Google Play Store", rating: 5 },
+  { label: "Android/Google Play Console", rating: 5 },
   { label: "Git/GitHub Actions", rating: 5 },
   { label: "Python", rating: 5 },
   { label: "C/C++", rating: 3 },
