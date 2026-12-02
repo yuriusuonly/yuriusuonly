@@ -8,7 +8,6 @@ import cs50x from "../awards/cs50x.js";
 import lifesaverMedicords from "../career/lifesaver-medicords.js";
 import calicoCorner from "../projects/calico-corner.js";
 
-const avatar = require("../../../jpg/avatar.jpg");
 const lccIcon = require("../../../png/lcc-icon.png");
 
 /**
@@ -40,7 +39,10 @@ const PRINT_CSS = `
   .resume-paper, .resume-paper * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   .resume-paper img { display: inline-block !important; visibility: visible !important; }
   .resume-paper .resume-row, .resume-paper .resume-header { flex-direction: row !important; }
-  .resume-paper .resume-header { align-items: flex-end !important; }
+  .resume-paper .resume-header { align-items: flex-end !important; justify-content: flex-end !important; text-align: right !important; width: 100% !important; }
+  .resume-paper .resume-header > .flex-1 { width: 100% !important; margin-left: 0 !important; }
+  .resume-paper .resume-header > .flex-1 > * { width: 100% !important; }
+  .resume-paper .resume-header * { text-align: right !important; }
   .resume-paper .resume-row > .resume-col, .resume-paper .resume-header > .resume-col { width: 12rem !important; padding-right: 2.5rem !important; padding-bottom: 0 !important; }
   .resume-paper .skills-grid { flex-direction: row !important; gap: 1.5rem !important; }
   .resume-paper .resume-row { margin-top: 0.4rem !important; }
@@ -64,7 +66,9 @@ const CONTACT_LINKS = [
   { label: "Portfolio", url: "https://yuriusuonly.expo.app" },
   { label: "GitHub", url: "https://github.com/yuriusuonly" },
   { label: "LinkedIn", url: "https://linkedin.com/in/yuriusuonly" },
-  { label: "Instagram", url: "https://www.instagram.com/yuriusuonly" }
+  { label: "Instagram", url: "https://www.instagram.com/yuriusuonly" },
+  { label: "yuriusu.dev@gmail.com", url: "mailto:yuriusu.dev@gmail.com" },
+  { label: "+63-9762869430", url: "tel:+639762869430" }
 ];
 
 /**
@@ -90,16 +94,12 @@ const RATED_SKILLS = [
   { label: "Golang", rating: 3 },
   { label: "Playwright", rating: 5 },
   { label: "AI/MCP Server", rating: 5 },
-  { label: "Responsive Design", rating: 5 }
+  { label: "Responsive Design", rating: 5 },
+  { label: "iOS/Apple Store Connect", rating: 3 }
 ];
 
 /** Number of rated skills in the left column; the rest go in the right column. */
 const skillColumnSize = Math.ceil(RATED_SKILLS.length / 2);
-
-const DIRECT_CONTACTS = [
-  { label: "yuriusu.dev@gmail.com", url: "mailto:yuriusu.dev@gmail.com" },
-  { label: "+63-9762869430", url: "tel:+639762869430" }
-];
 
 /**
  * Resume link rendered as a real anchor (`<a href>`) on web so the link stays
@@ -221,37 +221,15 @@ export default function ResumeDimension() {
             <View className="resume-paper w-full bg-white rounded-lg shadow-2xl p-6 md:p-10">
               {/* Header */}
               <View className="resume-header print-only flex-col items-stretch md:flex-row md:items-end">
-                <View className="resume-col w-full pr-0 items-start md:w-48 md:pr-10">
-                  {/* Avatar: shown only on the printable page */}
-                  <View className="print-only resume-avatar h-16 w-16 md:h-20 md:w-20 overflow-hidden rounded-full">
-                    <Image
-                      source={avatar}
-                      className="!h-full !w-full"
-                      resizeMode="cover"
-                      accessibilityLabel="Jullius Chua Pajanustan avatar"
-                    />
-                  </View>
-                </View>
                 <View className="flex-1">
                   <Text className="font-outfit text-xl md:text-2xl font-extrabold text-[#161823]">Jullius Chua Pajanustan</Text>
-                  <Text className="no-print mt-1 font-outfit text-xs md:text-sm font-semibold text-[#161823]/80">Developer</Text>
-                  {/* Address and direct contacts: shown only on the printable page */}
-                  <Text className="print-only mt-1 font-outfit text-xs md:text-sm text-[#161823]/70">2271 Church Backyard, Barracks Rd, Malaria, Tala, Caloocan City</Text>
-                  <View className="print-only mt-1 flex-row flex-wrap items-center">
-                    {DIRECT_CONTACTS.map((link, index) => (
-                      <View key={link.label} className="flex-row items-center">
-                        {index > 0 ? (
-                          <Text className="mx-1 font-outfit text-xs md:text-sm text-[#161823]/60">•</Text>
-                        ) : null}
-                        <ResumeLink label={link.label} url={link.url} />
-                      </View>
-                    ))}
-                  </View>
+                  {/* Address: shown only on the printable page */}
+                  <Text className="mt-1 font-outfit text-xs md:text-sm text-[#161823]/70">2271 Church Backyard, Barracks Rd, Malaria, Tala, Caloocan City</Text>
                 </View>
               </View>
 
               <SectionRow
-                label={<Text className="print-only font-outfit text-xs md:text-sm font-semibold text-[#161823]/80">Developer</Text>}
+                label=""
                 className="mt-1 print-only"
               >
                 {/* Profile/portfolio links: shown only on the printable page */}
