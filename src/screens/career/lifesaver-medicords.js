@@ -13,8 +13,8 @@ const lifesaverMedicords = {
   location: "Aurora Blvd, Cubao, Quezon City",
   highlights: [
     "Integrated peer-to-peer live video calling and chat feature using WebRTC.",
-    "Handled deployment to both Apple App Store Connect and Google Play Developer Console for the iOS and Android platforms.",
-    "Experienced working with Trello for team collaboration and Git/GitHub version control for project management."
+    "Experienced working with Trello for team collaboration and Git/GitHub version control for project management.",
+    "Handled deployment to both Apple App Store Connect and Google Play Developer Console for the iOS and Android platforms."
   ],
   liveUrl: "https://lifesaver.care",
   appStoreUrl: "https://apps.apple.com/ph/app/lifesaver-for-doctors/id6737030949",
