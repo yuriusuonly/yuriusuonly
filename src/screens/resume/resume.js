@@ -68,24 +68,28 @@ const CONTACT_LINKS = [
 ];
 
 /**
- * Rated skills rendered as two columns inside the Skills section.
- * The first six occupy the left column, the rest the right column.
+ * Rated skills rendered as two balanced columns inside the Skills section.
  * @type {Array<{ label: string, rating: number }>}
  */
 const RATED_SKILLS = [
   { label: "Dart/Flutter", rating: 5 },
   { label: "Java/Kotlin", rating: 3 },
   { label: "JavaScript/TypeScript", rating: 5 },
-  { label: "React/React Native", rating: 5 },
+  { label: "React/React Native/Expo", rating: 5 },
+  { label: "HTML/CSS", rating: 5 },
   { label: "Non-relational database", rating: 5 },
   { label: "SQL database", rating: 3 },
   { label: "Figma/Canva", rating: 5 },
   { label: "Node.js/Bun", rating: 5 },
-  { label: "Expo/EAS", rating: 5 },
   { label: "Docker", rating: 4 },
-  { label: "Firebase/OAuth", rating: 5 },
-  { label: "Android/Google Play Store", rating: 4 }
+  { label: "Firebase", rating: 5 },
+  { label: "Android/Google Play Store", rating: 5 },
+  { label: "Linux/Unix", rating: 5 },
+  { label: "Git/GitHub", rating: 5 }
 ];
+
+/** Number of rated skills in the left column; the rest go in the right column. */
+const skillColumnSize = Math.ceil(RATED_SKILLS.length / 2);
 
 const DIRECT_CONTACTS = [
   { label: "yuriusu.dev@gmail.com", url: "mailto:yuriusu.dev@gmail.com" },
@@ -264,12 +268,12 @@ export default function ResumeDimension() {
                 </Text>
                 <View className="skills-grid mt-2 flex-col gap-2 md:flex-row md:gap-8">
                   <View className="flex-1">
-                    {RATED_SKILLS.slice(0, 6).map((skill) => (
+                    {RATED_SKILLS.slice(0, skillColumnSize).map((skill) => (
                       <ExpertiseRow key={skill.label} label={skill.label} rating={skill.rating} />
                     ))}
                   </View>
                   <View className="flex-1">
-                    {RATED_SKILLS.slice(6).map((skill) => (
+                    {RATED_SKILLS.slice(skillColumnSize).map((skill) => (
                       <ExpertiseRow key={skill.label} label={skill.label} rating={skill.rating} />
                     ))}
                   </View>
