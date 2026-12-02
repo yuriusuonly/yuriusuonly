@@ -82,7 +82,6 @@ const CONTACT_LINKS = [
  */
 const RATED_SKILLS = [
   { label: "Dart/Flutter", rating: 5 },
-  { label: "Java/Kotlin", rating: 3 },
   { label: "JavaScript/TypeScript", rating: 5 },
   { label: "React/React Native/Expo", rating: 5 },
   { label: "HTML/CSS", rating: 5 },
