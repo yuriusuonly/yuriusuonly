@@ -42,6 +42,7 @@ const PRINT_CSS = `
   .resume-paper .resume-row, .resume-paper .resume-header { flex-direction: row !important; }
   .resume-paper .resume-header { align-items: flex-end !important; }
   .resume-paper .resume-row > .resume-col, .resume-paper .resume-header > .resume-col { width: 12rem !important; padding-right: 2.5rem !important; padding-bottom: 0 !important; }
+  .resume-paper .skills-grid { flex-direction: row !important; gap: 1.5rem !important; }
   .resume-paper .resume-row { margin-top: 0.4rem !important; }
   .resume-paper .resume-row > div:last-child { padding-bottom: 0.4rem !important; }
   .resume-paper .mb-1 { margin-bottom: 0.1rem !important; }
@@ -67,16 +68,23 @@ const CONTACT_LINKS = [
 ];
 
 /**
- * Rated skills rendered in the printable EXPERTISE section.
+ * Rated skills rendered as two columns inside the Skills section.
+ * The first six occupy the left column, the rest the right column.
  * @type {Array<{ label: string, rating: number }>}
  */
-const EXPERTISE = [
+const RATED_SKILLS = [
   { label: "Dart/Flutter", rating: 5 },
   { label: "Java/Kotlin", rating: 3 },
   { label: "JavaScript/TypeScript", rating: 5 },
   { label: "React/React Native", rating: 5 },
   { label: "Non-relational database", rating: 5 },
-  { label: "SQL database", rating: 3 }
+  { label: "SQL database", rating: 3 },
+  { label: "Figma/Canva", rating: 5 },
+  { label: "Node.js/Bun", rating: 5 },
+  { label: "Expo/EAS", rating: 5 },
+  { label: "Docker", rating: 4 },
+  { label: "Firebase/OAuth", rating: 5 },
+  { label: "Android/Google Play Store", rating: 4 }
 ];
 
 const DIRECT_CONTACTS = [
@@ -254,12 +262,18 @@ export default function ResumeDimension() {
                 <Text className="font-outfit text-xs md:text-sm leading-snug text-[#161823]">
                   Strong grasp of programming logic, project management, and problem-solving. Experience integrating code into automated build and deployment workflows. Proactive in self-education, as evidenced by completing rigorous external certifications in modern computing.
                 </Text>
-              </SectionRow>
-
-              <SectionRow label="EXPERTISE">
-                {EXPERTISE.map((skill) => (
-                  <ExpertiseRow key={skill.label} label={skill.label} rating={skill.rating} />
-                ))}
+                <View className="skills-grid mt-2 flex-col gap-2 md:flex-row md:gap-8">
+                  <View className="flex-1">
+                    {RATED_SKILLS.slice(0, 6).map((skill) => (
+                      <ExpertiseRow key={skill.label} label={skill.label} rating={skill.rating} />
+                    ))}
+                  </View>
+                  <View className="flex-1">
+                    {RATED_SKILLS.slice(6).map((skill) => (
+                      <ExpertiseRow key={skill.label} label={skill.label} rating={skill.rating} />
+                    ))}
+                  </View>
+                </View>
               </SectionRow>
 
               <SectionRow label="Career">
