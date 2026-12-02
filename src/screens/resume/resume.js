@@ -221,7 +221,7 @@ export default function ResumeDimension() {
                     </Text>
                     <View className="mt-2">
                       <List>
-                        <ListItem label="Integrated peer-to-peer live video calling and chat feature using WebRTC and WebSocket connection" markerClass="text-[#161823]" textClass="text-[#161823]" />
+                        <ListItem label={lifesaverMedicords.highlights[0]} markerClass="text-[#161823]" textClass="text-[#161823]" />
                         <ListItem label="Handled deployment for both Apple App Store Connect and Google Play Developer Console for iOS and Android platforms" markerClass="text-[#161823]" textClass="text-[#161823]" />
                         <ListItem label={lifesaverMedicords.highlights[2]} markerClass="text-[#161823]" textClass="text-[#161823]" />
                       </List>
