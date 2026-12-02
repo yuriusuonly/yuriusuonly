@@ -39,10 +39,15 @@ const PRINT_CSS = `
   .resume-paper, .resume-paper * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   .resume-paper img { display: inline-block !important; visibility: visible !important; }
   .resume-paper .resume-row, .resume-paper .resume-header { flex-direction: row !important; }
-  .resume-paper .resume-header { align-items: flex-end !important; justify-content: flex-start !important; text-align: left !important; width: 100% !important; }
+  .resume-paper .resume-header { align-items: flex-end !important; justify-content: center !important; text-align: center !important; width: 100% !important; }
   .resume-paper .resume-header > .flex-1 { width: 100% !important; margin-left: 0 !important; }
   .resume-paper .resume-header > .flex-1 > * { width: 100% !important; }
-  .resume-paper .resume-header * { text-align: left !important; }
+  .resume-paper .resume-header * { text-align: center !important; }
+  .resume-paper .resume-header .flex-row { justify-content: center !important; }
+  .resume-paper .resume-header .justify-start { justify-content: center !important; }
+  .resume-paper .resume-header .justify-center { justify-content: center !important; }
+  .resume-paper .resume-divider { margin-top: 0.75rem !important; margin-bottom: 0.75rem !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  .resume-paper .resume-divider + .resume-row { margin-top: 0 !important; }
   .resume-paper .resume-row > .resume-col, .resume-paper .resume-header > .resume-col { width: 12rem !important; padding-right: 2.5rem !important; padding-bottom: 0 !important; }
   .resume-paper .skills-grid { flex-direction: row !important; gap: 1.5rem !important; }
   .resume-paper .resume-row { margin-top: 0.4rem !important; }
@@ -225,7 +230,7 @@ export default function ResumeDimension() {
                   {/* Address: shown only on the printable page */}
                   <Text className="mt-1 font-outfit text-xs md:text-sm text-[#161823]/70">2271 Church Backyard, Barracks Rd, Malaria, Tala, Caloocan City</Text>
                   {/* Profile/portfolio links: shown only on the printable page */}
-                  <View className="mt-1 flex-row flex-wrap items-center justify-start">
+                  <View className="mt-1 flex-row flex-wrap items-center justify-center">
                     {CONTACT_LINKS.map((link, index) => (
                       <View key={link.label} className="flex-row items-center">
                         {index > 0 ? (
@@ -237,9 +242,9 @@ export default function ResumeDimension() {
                   </View>
                 </View>
               </View>
-              <View className="print-only mt-3 border-t border-[#161823]/30 pb-3" />
+              <View className="print-only resume-divider border-t border-[#161823]/30" />
 
-              <SectionRow label="Skills">
+              <SectionRow label="Skills" className="skills-row">
                 <Text className="font-outfit text-xs md:text-sm leading-snug text-[#161823]">
                   Strong grasp of programming logic, project management, and problem-solving. Experience integrating code into automated build and deployment workflows. Proactive in self-education, as evidenced by completing rigorous external certifications in modern computing.
                 </Text>
