@@ -8,7 +8,7 @@ import lifesaverIcon from "../../../png/lifesaver-icon.png";
 /** @type {{ name: string, description: string, period: string, location: string, stack: { label: string, items: string[] }, highlights: string[], liveUrl: string, appStoreUrl: string, playStoreUrl: string, icon: import("react-native").ImageSourcePropType }} */
 const lifesaverMedicords = {
   name: "Lifesaver Medicords Inc.",
-  description: "Junior Mobile Developer at Lifesaver. Digitalizes medical records through online consultations.",
+  description: "Junior Mobile Developer at Lifesaver, building mobile tools that digitize medical records and enable online consultations for clinicians.",
   period: "May 2026",
   location: "Aurora Blvd, Cubao, Quezon City",
   stack: {
