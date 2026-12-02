@@ -43,6 +43,7 @@ const PRINT_CSS = `
   .resume-paper .resume-header { align-items: flex-end !important; }
   .resume-paper .resume-row > .resume-col, .resume-paper .resume-header > .resume-col { width: 12rem !important; padding-right: 2.5rem !important; padding-bottom: 0 !important; }
   .resume-paper .skills-grid { flex-direction: row !important; gap: 1.5rem !important; }
+  .resume-paper .skills-divider { margin-top: 0.7rem !important; padding-top: 0.7rem !important; }
   .resume-paper .resume-row { margin-top: 0.4rem !important; }
   .resume-paper .resume-row > div:last-child { padding-bottom: 0.4rem !important; }
   .resume-paper .mb-1 { margin-bottom: 0.1rem !important; }
@@ -268,7 +269,7 @@ export default function ResumeDimension() {
                 <Text className="font-outfit text-xs md:text-sm leading-snug text-[#161823]">
                   Strong grasp of programming logic, project management, and problem-solving. Experience integrating code into automated build and deployment workflows. Proactive in self-education, as evidenced by completing rigorous external certifications in modern computing.
                 </Text>
-                <View className="mt-2 border-t border-[#161823]/30 pt-2">
+                <View className="skills-divider mt-3 border-t border-[#161823]/30 pt-3">
                   <View className="skills-grid flex-col gap-2 md:flex-row md:gap-8">
                     <View className="flex-1">
                       {RATED_SKILLS.slice(0, skillColumnSize).map((skill) => (
