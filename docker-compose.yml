@@ -8,10 +8,10 @@ x-build: &build
 services:
   server:
     build: *build
-    # The launcher reads URL_PORT from the container env and appends `--port`
+    # src/main.js reads URL_PORT from the container env and appends `--port`
     # (expo serve ignores the env var itself), so no shell interpolation is
     # needed in this argv.
-    command: ["bun", "./scripts/expo.js", "serve", "build"]
+    command: ["bun", "./src/main.js", "expo", "serve", "build"]
     healthcheck:
       # wget busybox binary present in the bun alpine image; port comes from env
       test: ["CMD", "wget", "-qO-", "http://localhost:${URL_PORT}/api/health"]
@@ -20,13 +20,11 @@ services:
       start_period: 10s
     restart: unless-stopped
 
-  caddy:
-    # HTTPS edge; `BACKEND_HOST` points the Caddyfile's
-    # `{$BACKEND_HOST:-localhost}` placeholder at the `server` service alias.
+  proxy:
+    # HTTPS edge; src/main.js appends --source/--target from the container env
+    # and --hostname binds the listener to all interfaces for port mapping.
     build: *build
-    command: ["caddy", "run", "--config", "/app/Caddyfile"]
-    environment:
-      BACKEND_HOST: server
+    command: ["bun", "./src/main.js", "bun", "x", "local-ssl-proxy", "--hostname", "0.0.0.0"]
     ports:
       - "${URL_PROXY_PORT}:${URL_PROXY_PORT}"
     depends_on:

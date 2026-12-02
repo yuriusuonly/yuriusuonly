@@ -1,3 +1,9 @@
+# Bun configuration.
+# Environment loading is handled by src/main.js so .env remains the single source of truth.
+[env]
+file = false
+
+# Test runner configuration: discover tests under the test/ directory.
 [test]
 root = "./test"
 pathIgnorePatterns = [
