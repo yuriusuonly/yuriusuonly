@@ -18,7 +18,7 @@ const lifesaverMedicords = {
   highlights: [
     "Integrated peer-to-peer live video calling and chat using WebRTC over a WebSocket connection.",
     "Handled deployment to both Apple App Store Connect and Google Play Developer Console for the iOS and Android platforms.",
-    "Collaborated with end-to-end testing and automation tooling — Claude Code for agentic workflows, Trello MCP, and Git/GitHub version control."
+    "Experienced working with Trello for team collaboration and Git/GitHub version control and project management."
   ],
   liveUrl: "https://lifesaver.care",
   appStoreUrl: "https://apps.apple.com/ph/app/lifesaver-for-doctors/id6737030949",
