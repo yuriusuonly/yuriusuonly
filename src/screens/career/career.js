@@ -23,11 +23,11 @@ import { List, ListItem } from "../../components/list.js";
 import lifesaverMedicords from "./lifesaver-medicords.js";
 
 /**
- * Career dimension screen (`screens/career/career.js`):
+ * Career dimension screen (`src/screens/career/career.js`):
  * ink-void world opened from the Career portal, rendered by the
- * `/career` route (`app/career/index.js`). Features the career
+ * `/career` route (`src/app/career/index.js`). Features the career
  * cards from this folder (Lifesaver Medicords Inc.) — icon avatar, title,
- * description, highlight bullets, tech stack list, period · location, and
+ * description, highlight bullets, period · location, and
  * Website / App Store / Play Store link chips.
  * @module screens/career/career
  */
@@ -54,8 +54,7 @@ function CornerMark({ dark = false, positionClass = "right-2 top-2" }) {
  * @property {string} description Card description (role at the company and what it does).
  * @property {string} period Engagement period.
  * @property {string} location Engagement location.
- * @property {{ label: string, items: string[] }|undefined} stack Tech stack group rendered after the highlights: a labeled bullet with indented sub-bullets.
- * @property {string[]} highlights Highlight bullets rendered between the description and the stack.
+ * @property {string[]} highlights Highlight bullets rendered under the description.
  * @property {string} [liveUrl] Company website URL; the chip renders only when set.
  * @property {string} [appStoreUrl] Apple App Store URL; the chip renders only when set.
  * @property {string} [playStoreUrl] Google Play Store URL; the chip renders only when set.
@@ -77,7 +76,7 @@ function CornerMark({ dark = false, positionClass = "right-2 top-2" }) {
  * @returns {JSX.Element} A tilting career card with website / store links.
  */
 function CareerCard({ career, halfWidth = false }) {
-  const { name, description, period, location, stack, highlights, liveUrl, appStoreUrl, playStoreUrl, icon } = career;
+  const { name, description, period, location, highlights, liveUrl, appStoreUrl, playStoreUrl, icon } = career;
   /**
    * Open an outbound link (new tab on web, external app on native).
    *
@@ -108,15 +107,6 @@ function CareerCard({ career, halfWidth = false }) {
             {highlights.map((highlight) => (
               <ListItem key={highlight} label={highlight} />
             ))}
-            {stack ? (
-              <ListItem label={stack.label}>
-                <List inset>
-                  {stack.items.map((item) => (
-                    <ListItem key={item} label={item} />
-                  ))}
-                </List>
-              </ListItem>
-            ) : null}
           </List>
         </View>
         <Text className="mt-2 font-outfit text-[10px] md:text-xs text-white/50">{period} · {location}</Text>
