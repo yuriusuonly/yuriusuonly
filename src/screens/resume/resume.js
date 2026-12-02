@@ -95,11 +95,8 @@ const RATED_SKILLS = [
   { label: "Android/Google Play Console", rating: 5 },
   { label: "Git/GitHub Actions", rating: 5 },
   { label: "Python", rating: 5 },
-  { label: "C/C++", rating: 3 },
-  { label: "Golang", rating: 3 },
   { label: "Playwright", rating: 5 },
   { label: "AI/MCP Server", rating: 5 },
-  { label: "Responsive Design", rating: 5 },
   { label: "iOS/Apple Store Connect", rating: 3 }
 ];
 
