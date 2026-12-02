@@ -1,6 +1,6 @@
 # Yuriusu
 
-[![CI](https://img.shields.io/github/actions/workflow/status/yuriusuonly/calico-corner/ci.yml?label=CI)](https://github.com/yuriusuonly/calico-corner/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/yuriusuonly/yuriusuonly/ci.yml?label=CI)](https://github.com/yuriusuonly/yuriusuonly/actions/workflows/ci.yml)
 [![Expo Hosting deploy](https://img.shields.io/github/actions/workflow/status/yuriusuonly/yuriusuonly/deploy.yml?branch=portfolio&label=Expo%20Hosting%20deploy)](https://github.com/yuriusuonly/yuriusuonly/tree/portfolio)
 [![Expo SDK 58](https://img.shields.io/badge/Expo%20SDK-58-000000?logo=expo&logoColor=white)](https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough.md)
 
