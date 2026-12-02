@@ -87,7 +87,8 @@ const RATED_SKILLS = [
   { label: "Git/GitHub", rating: 5 },
   { label: "Python", rating: 5 },
   { label: "C/C++", rating: 3 },
-  { label: "Go", rating: 3 }
+  { label: "Go", rating: 3 },
+  { label: "Playwright", rating: 5 }
 ];
 
 /** Number of rated skills in the left column; the rest go in the right column. */
@@ -268,7 +269,7 @@ export default function ResumeDimension() {
                 <Text className="font-outfit text-xs md:text-sm leading-snug text-[#161823]">
                   Strong grasp of programming logic, project management, and problem-solving. Experience integrating code into automated build and deployment workflows. Proactive in self-education, as evidenced by completing rigorous external certifications in modern computing.
                 </Text>
-                <View className="skills-grid mt-2 flex-col gap-2 md:flex-row md:gap-8">
+                <View className="skills-grid mt-6 flex-col gap-2 md:flex-row md:gap-8">
                   <View className="flex-1">
                     {RATED_SKILLS.slice(0, skillColumnSize).map((skill) => (
                       <ExpertiseRow key={skill.label} label={skill.label} rating={skill.rating} />
