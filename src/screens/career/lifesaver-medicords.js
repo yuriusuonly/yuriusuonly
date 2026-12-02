@@ -5,7 +5,7 @@ import lifesaverIcon from "../../../png/lifesaver-icon.png";
  * @module screens/career/lifesaver-medicords
  */
 
-/** @type {{ name: string, description: string, period: string, location: string, highlights: string[], liveUrl: string, appStoreUrl: string, playStoreUrl: string, icon: import("react-native").ImageSourcePropType }} */
+/** @type {{ name: string, description: string, period: string, location: string, highlights: string[], appStoreUrl: string, playStoreUrl: string, icon: import("react-native").ImageSourcePropType }} */
 const lifesaverMedicords = {
   name: "Lifesaver Medicords Inc.",
   description: "Held the Junior Mobile Developer position. Building features to the app that digitalizes medical records and enable online consultations. Using the technologies: Dart/Flutter, Go, Redis, MySQL, and AWS.",
@@ -16,7 +16,6 @@ const lifesaverMedicords = {
     "Experienced working with Trello for team collaboration and Git/GitHub version control for project management.",
     "Handled deployment to both Apple App Store Connect and Google Play Developer Console for the iOS and Android platforms."
   ],
-  liveUrl: "https://lifesaver.care",
   appStoreUrl: "https://apps.apple.com/ph/app/lifesaver-for-doctors/id6737030949",
   playStoreUrl: "https://play.google.com/store/apps/details?id=care.lifesaver.lifesaver_medicords_doctor&hl=en",
   icon: lifesaverIcon

@@ -88,7 +88,8 @@ const RATED_SKILLS = [
   { label: "Python", rating: 5 },
   { label: "C/C++", rating: 3 },
   { label: "Go", rating: 3 },
-  { label: "Playwright", rating: 5 }
+  { label: "Playwright", rating: 5 },
+  { label: "AI/MCP Server", rating: 5 }
 ];
 
 /** Number of rated skills in the left column; the rest go in the right column. */
@@ -218,7 +219,7 @@ export default function ResumeDimension() {
             {/* Paper page (Letter width) */}
             <View className="resume-paper w-full bg-white rounded-lg shadow-2xl p-6 md:p-10">
               {/* Header */}
-              <View className="resume-header flex-col items-stretch md:flex-row md:items-end">
+              <View className="resume-header print-only flex-col items-stretch md:flex-row md:items-end">
                 <View className="resume-col w-full pr-0 items-start md:w-48 md:pr-10">
                   {/* Avatar: shown only on the printable page */}
                   <View className="print-only resume-avatar h-16 w-16 md:h-20 md:w-20 overflow-hidden rounded-full">
@@ -250,7 +251,7 @@ export default function ResumeDimension() {
 
               <SectionRow
                 label={<Text className="print-only font-outfit text-xs md:text-sm font-semibold text-[#161823]/80">Developer</Text>}
-                className="mt-1"
+                className="mt-1 print-only"
               >
                 {/* Profile/portfolio links: shown only on the printable page */}
                 <View className="print-only flex-row flex-wrap items-center">
@@ -306,7 +307,6 @@ export default function ResumeDimension() {
                     </View>
                     <BulletLinks
                       links={[
-                        { label: "Website", url: lifesaverMedicords.liveUrl },
                         { label: "App Store", url: lifesaverMedicords.appStoreUrl },
                         { label: "Play Store", url: lifesaverMedicords.playStoreUrl }
                       ]}

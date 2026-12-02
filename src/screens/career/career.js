@@ -28,7 +28,7 @@ import lifesaverMedicords from "./lifesaver-medicords.js";
  * `/career` route (`src/app/career/index.js`). Features the career
  * cards from this folder (Lifesaver Medicords Inc.) — icon avatar, title,
  * description, highlight bullets, period · location, and
- * Website / App Store / Play Store link chips.
+ * App Store / Play Store link chips.
  * @module screens/career/career
  */
 
@@ -55,7 +55,6 @@ function CornerMark({ dark = false, positionClass = "right-2 top-2" }) {
  * @property {string} period Engagement period.
  * @property {string} location Engagement location.
  * @property {string[]} highlights Highlight bullets rendered under the description.
- * @property {string} [liveUrl] Company website URL; the chip renders only when set.
  * @property {string} [appStoreUrl] Apple App Store URL; the chip renders only when set.
  * @property {string} [playStoreUrl] Google Play Store URL; the chip renders only when set.
  * @property {import("react-native").ImageSourcePropType} icon Card icon asset.
@@ -76,7 +75,7 @@ function CornerMark({ dark = false, positionClass = "right-2 top-2" }) {
  * @returns {JSX.Element} A tilting career card with website / store links.
  */
 function CareerCard({ career, halfWidth = false }) {
-  const { name, description, period, location, highlights, liveUrl, appStoreUrl, playStoreUrl, icon } = career;
+  const { name, description, period, location, highlights, appStoreUrl, playStoreUrl, icon } = career;
   /**
    * Open an outbound link (new tab on web, external app on native).
    *
@@ -111,16 +110,6 @@ function CareerCard({ career, halfWidth = false }) {
         </View>
         <Text className="mt-2 font-outfit text-[10px] md:text-xs text-white/50">{period} · {location}</Text>
         <View className="mt-4 flex-row flex-wrap gap-3">
-          {liveUrl ? (
-            <Pressable
-              accessibilityRole="link"
-              accessibilityLabel={`Open the ${name} website`}
-              onPress={() => openLink(liveUrl)}
-              className="rounded-full bg-white px-4 py-2 active:opacity-80"
-            >
-              <Text className="font-outfit text-xs md:text-sm font-semibold text-[#161823]">Website ↗</Text>
-            </Pressable>
-          ) : null}
           {appStoreUrl ? (
             <Pressable
               accessibilityRole="link"
