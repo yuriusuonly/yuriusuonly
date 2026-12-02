@@ -77,7 +77,7 @@ const CONTACT_LINKS = [
 ];
 
 /**
- * Rated skills rendered as a single centered column inside the Skills section.
+ * Rated skills rendered as a single left-aligned column inside the Skills section.
  * @type {Array<{ label: string, rating: number }>}
  */
 const RATED_SKILLS = [
