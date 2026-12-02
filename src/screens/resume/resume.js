@@ -66,7 +66,6 @@ const CONTACT_LINKS = [
   { label: "Portfolio", url: "https://yuriusuonly.expo.app" },
   { label: "GitHub", url: "https://github.com/yuriusuonly" },
   { label: "LinkedIn", url: "https://linkedin.com/in/yuriusuonly" },
-  { label: "Instagram", url: "https://www.instagram.com/yuriusuonly" },
   { label: "yuriusu.dev@gmail.com", url: "mailto:yuriusu.dev@gmail.com" },
   { label: "+63-9762869430", url: "tel:+639762869430" }
 ];
@@ -225,25 +224,20 @@ export default function ResumeDimension() {
                   <Text className="font-outfit text-xl md:text-2xl font-extrabold text-[#161823]">Jullius Chua Pajanustan</Text>
                   {/* Address: shown only on the printable page */}
                   <Text className="mt-1 font-outfit text-xs md:text-sm text-[#161823]/70">2271 Church Backyard, Barracks Rd, Malaria, Tala, Caloocan City</Text>
+                  {/* Profile/portfolio links: shown only on the printable page */}
+                  <View className="mt-1 flex-row flex-wrap items-center justify-end">
+                    {CONTACT_LINKS.map((link, index) => (
+                      <View key={link.label} className="flex-row items-center">
+                        {index > 0 ? (
+                          <Text className="mx-1 font-outfit text-xs md:text-sm text-[#161823]/60">•</Text>
+                        ) : null}
+                        <ResumeLink label={link.label} url={link.url} />
+                      </View>
+                    ))}
+                  </View>
                 </View>
               </View>
-
-              <SectionRow
-                label=""
-                className="mt-1 print-only"
-              >
-                {/* Profile/portfolio links: shown only on the printable page */}
-                <View className="print-only flex-row flex-wrap items-center">
-                  {CONTACT_LINKS.map((link, index) => (
-                    <View key={link.label} className="flex-row items-center">
-                      {index > 0 ? (
-                        <Text className="mx-1 font-outfit text-xs md:text-sm text-[#161823]/60">•</Text>
-                      ) : null}
-                      <ResumeLink label={link.label} url={link.url} />
-                    </View>
-                  ))}
-                </View>
-              </SectionRow>
+              <View className="print-only mt-1 border-t border-[#161823]/30 pb-3" />
 
               <SectionRow label="Skills">
                 <Text className="font-outfit text-xs md:text-sm leading-snug text-[#161823]">

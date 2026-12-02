@@ -60,8 +60,7 @@ const OWNER_NAME = "Jullius Chua Pajanustan";
  */
 const SOCIAL_LINKS = [
   { label: "GitHub", url: "https://github.com/yuriusuonly" },
-  { label: "LinkedIn", url: "https://linkedin.com/in/yuriusuonly" },
-  { label: "Instagram", url: "https://www.instagram.com/yuriusuonly" }
+  { label: "LinkedIn", url: "https://linkedin.com/in/yuriusuonly" }
 ];
 
 /**
