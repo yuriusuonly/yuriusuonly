@@ -96,7 +96,7 @@ const RATED_SKILLS = [
   { label: "Convex", rating: 5 },
   { label: "Figma/Canva", rating: 5 },
   { label: "AI/MCP Server", rating: 5 },
-  { label: "Docker", rating: 4 },
+  { label: "Docker", rating: 5 },
   { label: "Git/GitHub Actions", rating: 5 },
   { label: "Non-relational database", rating: 5 },
   { label: "SQL database", rating: 3 },
