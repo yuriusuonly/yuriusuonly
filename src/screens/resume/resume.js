@@ -84,9 +84,8 @@ const CONTACT_LINKS = [
  * @type {Array<{ label: string, rating: number }>}
  */
 const RATED_SKILLS = [
-  { label: "JavaScript/TypeScript", rating: 5 },
+  { label: "JavaScript/TypeScript/Node.js/Bun", rating: 5 },
   { label: "React/React Native/Expo", rating: 5 },
-  { label: "Node.js/Bun", rating: 5 },
   { label: "Playwright", rating: 5 },
   { label: "HTML/CSS", rating: 5 },
   { label: "Dart/Flutter", rating: 5 },
