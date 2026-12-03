@@ -190,7 +190,7 @@ function ExpertiseRow({ label, rating }) {
             />
           ))}
         </View>
-        <Text className="font-outfit text-[10px] md:text-xs text-[#161823]/60">{rating}/5</Text>
+        <Text className="font-outfit text-[10px] md:text-xs text-[#161823]/60">{rating}•5</Text>
       </View>
       <Text className="font-outfit text-xs md:text-sm text-[#161823]">{label}</Text>
     </View>
