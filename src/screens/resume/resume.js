@@ -27,7 +27,7 @@ const RESUME_THEME = {
 };
 
 const PRINT_CSS = `
-@page { size: Letter; margin: 0.35in; margin-top: 0.35in; margin-right: 0.35in; margin-bottom: 0.35in; margin-left: 0.35in; }
+@page { size: Letter; margin: 0.5in; margin-top: 0.5in; margin-right: 0.5in; margin-bottom: 0.5in; margin-left: 0.5in; }
 .print-only { display: none !important; }
 @media print {
   html, body, #root, #root > div, #root > div > div { background: #ffffff !important; height: auto !important; overflow: visible !important; }
@@ -85,7 +85,8 @@ const CONTACT_LINKS = [
  * @type {Array<{ label: string, rating: number }>}
  */
 const RATED_SKILLS = [
-  { label: "JavaScript/TypeScript/Node.js/Bun", rating: 5 },
+  { label: "JavaScript/TypeScript", rating: 5 },
+  { label: "Node.js/Bun", rating: 5 },
   { label: "React/React Native/Expo", rating: 5 },
   { label: "Playwright", rating: 5 },
   { label: "HTML/CSS", rating: 5 },
