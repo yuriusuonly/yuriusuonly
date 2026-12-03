@@ -116,9 +116,9 @@ function CareerCard({ career, halfWidth = false }) {
               accessibilityRole="link"
               accessibilityLabel={`Open the ${name} App Store page`}
               onPress={() => openLink(appStoreUrl)}
-              className="rounded-full border border-[#161823]/30 bg-white px-4 py-2 active:opacity-80"
+              className="rounded-full border border-[#161823] bg-[#161823] px-4 py-2 active:opacity-80"
             >
-              <Text className="font-outfit text-xs md:text-sm font-semibold text-[#161823]">App Store ↗</Text>
+              <Text className="font-outfit text-xs md:text-sm font-semibold text-white">App Store ↗</Text>
             </Pressable>
           ) : null}
           {playStoreUrl ? (
@@ -126,9 +126,9 @@ function CareerCard({ career, halfWidth = false }) {
               accessibilityRole="link"
               accessibilityLabel={`Open the ${name} Play Store page`}
               onPress={() => openLink(playStoreUrl)}
-              className="rounded-full border border-[#161823]/30 bg-white px-4 py-2 active:opacity-80"
+              className="rounded-full border border-[#161823] bg-[#161823] px-4 py-2 active:opacity-80"
             >
-              <Text className="font-outfit text-xs md:text-sm font-semibold text-[#161823]">Play Store ↗</Text>
+              <Text className="font-outfit text-xs md:text-sm font-semibold text-white">Play Store ↗</Text>
             </Pressable>
           ) : null}
         </View>
