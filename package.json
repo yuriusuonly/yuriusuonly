@@ -22,7 +22,7 @@
     "expo:start": "bun ./src/main.js expo start --clear",
     "expo:start:tunnel": "bun ./src/main.js expo start --clear --tunnel",
     "gh": "bun ./src/main.js gh",
-    "gh:secrets": "bun ./src/main.js gh secret set -f ./.env",
+    "gh:secret:set": "bun ./src/main.js gh secret set ENV < ./.env",
     "git": "bun ./src/main.js git",
     "local-ssl-proxy": "bun ./src/main.js bun x local-ssl-proxy",
     "opencode": "bun ./src/main.js opencode",

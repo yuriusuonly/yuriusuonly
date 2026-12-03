@@ -11,7 +11,7 @@
 - `bun run expo:start` — dev server on `$URL_PORT`; `expo:start:tunnel` — tunnel mode; `expo:build` — static export into `build/`; `expo:serve` — serve `build/` on `$URL_PORT`.
 - `bun run opencode` — launch OpenCode; `bun run skill` — manage the skills in `.agents/skills/`.
 - `bun run local-ssl-proxy` — local HTTPS edge via `bun x local-ssl-proxy`; `bun run docker:build|up|down|logs|docker` — Compose lifecycle.
-- `bun run eas:deploy` — export and deploy the artifact; `bun run gh`, `gh:secrets`, `git` — GitHub tooling.
+- `bun run eas:deploy` — export and deploy the artifact; `bun run gh`, `gh:secret:set`, `git` — GitHub tooling.
 - Every script routes through `src/main.js`, which loads `.env`; never `set -a && . ./.env` in `package.json`.
 
 ## Launcher conventions
@@ -35,7 +35,7 @@
 - `.env` holds `EXPO_PUBLIC_*` (bundled/client-visible), URL vars (`URL_PORT`, `URL_PROXY_PORT`, `URL_BASE`, `URL_API_BASE`), Expo/EAS auth and linkage (`EAS_TOKEN` remapped to `EXPO_TOKEN`, `EAS_PROJECT_ID`, `EAS_PROJECT_SLUG`), GitHub config (`GITHUB_REPOSITORY`, `GITHUB_TOKEN`), and Dribbble OAuth client credentials. Keep it POSIX-compatible (`KEY=value` lines); `src/main.js` parses it with `node:util.parseEnv` and `.env` is gitignored.
 - Expo's CLI ignores its own port env var, so the port is appended by `src/main.js` before spawning the CLI; the HTTPS proxy receives its source/target ports from the same process environment or Compose interpolation.
 - `Dockerfile` uses `oven/bun:1.4.5-alpine` in both stages, installs with `bun install --frozen-lockfile`, and exports with `bun run expo:build`. It defines no CMD: Compose's `server` runs `bun ./src/main.js expo serve build`, `proxy` runs `bun ./src/main.js bun x local-ssl-proxy --hostname 0.0.0.0`, and the bunx cache is warmed at build time. Healthcheck hits `/api/health` on `$URL_PORT`.
-- CI (`.github/workflows/deploy.yml`) sets up Bun, restores `.env` from the `DOT_ENV` secret, installs with `bun install --frozen-lockfile` and runs `bun run eas:deploy`. When the GitHub keys are renamed locally, refresh `DOT_ENV`.
+- CI (`.github/workflows/deploy.yml`) sets up Bun, restores `.env` from the `ENV` secret, installs with `bun install --frozen-lockfile` and runs `bun run eas:deploy`. When the GitHub keys are renamed locally, refresh `ENV`.
 - `build/`, `node_modules/` and `.expo/` are generated/ignored. Edit source under `src/` and root configs, not `build/`.
 - `expo export` can keep Metro's transformer cache across runs even with `--clear` — if a rebuilt bundle still shows previously inlined strings, delete `.expo/web/cache` and `build/` and export again.
 

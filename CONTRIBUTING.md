@@ -6,7 +6,7 @@ Conventions for files, code, documentation, and commits in this repository. Foll
 - Bun ≥1.4.5 is the only runtime (`bun install`, `bun run ...`, `bun run bun:test`); Docker image and CI use Bun 1.4.5 too.
 - Docker + Compose for containerized runs. `eas-cli`, `local-ssl-proxy`, OpenCode, and skills are fetched on demand via `bun x` through the launcher; `gh` and `git` are system tools routed through the launcher.
 - Run `bun install` (installs from `bun.lock`). `.env` is gitignored and is the **single source of truth** for configuration — do not add fallback/default values elsewhere. Keep it POSIX-compatible (`KEY=value` lines): `src/main.js` parses it with `node:util.parseEnv`, Compose interpolates it for ports/build args, and MCP servers inherit it from OpenCode launched through the wrapper.
-- GitHub credentials use `GITHUB_REPOSITORY` and `GITHUB_TOKEN` (the `DOT_ENV` repository secret must be refreshed when they change locally).
+- GitHub credentials use `GITHUB_REPOSITORY` and `GITHUB_TOKEN` (the `ENV` repository secret must be refreshed when they change locally).
 
 ## Development workflow
 - The app is **web-only** (Expo Router, Metro, static web output with API routes). Do not assume native platforms are configured.
