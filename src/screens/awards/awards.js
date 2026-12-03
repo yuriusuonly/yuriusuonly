@@ -1,4 +1,5 @@
 import { Image, Linking, Pressable, ScrollView, Text, View } from "react-native";
+import Head from "expo-router/head";
 import { COLORS } from "../../shared/theme.js";
 
 /**
@@ -123,6 +124,9 @@ export default function AwardsDimension() {
   const theme = AWARDS_THEME;
   return (
     <DomainShell theme={theme} homePortal>
+      <Head>
+        <title>Awards</title>
+      </Head>
       <ScrollView className="flex-1" contentContainerStyle={{ flexGrow: 1 }}>
         <View className="flex-grow items-center justify-center p-5 pb-28 md:p-10 md:pb-32">
           <View className="w-full max-w-5xl">

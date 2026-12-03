@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import Head from "expo-router/head";
 import { Animated, Image, Linking, Pressable, ScrollView, Text, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useExpansionStore } from "../stores/expansion-store.js";
@@ -194,6 +195,9 @@ export default function Index() {
 
   return (
     <DomainShell theme={HOME_THEME}>
+      <Head>
+        <title>Home</title>
+      </Head>
       <ScrollView className="flex-1" contentContainerStyle={{ flexGrow: 1 }}>
         <View className="flex-grow items-center justify-center p-4 md:p-10">
           <View className="w-full max-w-5xl bg-white rounded-[2rem] md:rounded-[2.75rem] p-5 md:p-8 flex-col md:flex-row gap-4 md:gap-6">

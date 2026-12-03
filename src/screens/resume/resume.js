@@ -203,7 +203,7 @@ export default function ResumeDimension() {
   return (
     <DomainShell theme={RESUME_THEME} homePortal>
       <Head>
-        <title>Resume — {config.title}</title>
+        <title>Resume</title>
         <style>{PRINT_CSS}</style>
       </Head>
       <ScrollView className="resume-scroll flex-1" contentContainerStyle={{ flexGrow: 1 }}>
