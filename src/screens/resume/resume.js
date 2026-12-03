@@ -85,21 +85,21 @@ const CONTACT_LINKS = [
  * @type {Array<{ label: string, rating: number }>}
  */
 const RATED_SKILLS = [
-  { label: "JavaScript/TypeScript", rating: 5 },
-  { label: "Node.js/Bun", rating: 5 },
-  { label: "React/React Native/Expo", rating: 5 },
+  { label: "JavaScript • TypeScript", rating: 5 },
+  { label: "Node.js • Bun", rating: 5 },
+  { label: "React • React Native • Expo", rating: 5 },
   { label: "Playwright", rating: 5 },
-  { label: "HTML/CSS", rating: 5 },
-  { label: "Dart/Flutter", rating: 5 },
-  { label: "iOS/Apple Store Connect", rating: 3 },
-  { label: "Android/Google Play Console", rating: 5 },
+  { label: "HTML • CSS", rating: 5 },
+  { label: "Dart • Flutter", rating: 5 },
+  { label: "iOS • Apple Store Connect", rating: 3 },
+  { label: "Android • Google Play Console", rating: 5 },
   { label: "Firebase", rating: 5 },
   { label: "Supabase", rating: 4 },
   { label: "Convex", rating: 5 },
-  { label: "Figma/Canva", rating: 5 },
-  { label: "AI/MCP Server", rating: 5 },
+  { label: "Figma • Canva", rating: 5 },
+  { label: "AI • MCP Server", rating: 5 },
   { label: "Docker", rating: 5 },
-  { label: "Git/GitHub Actions", rating: 5 },
+  { label: "Git • GitHub Actions", rating: 5 },
   { label: "Non-relational database", rating: 5 },
   { label: "SQL database", rating: 3 },
   { label: "Python", rating: 5 }
@@ -192,7 +192,7 @@ function ExpertiseRow({ label, rating }) {
             />
           ))}
         </View>
-        <Text className="font-outfit text-[10px] md:text-xs text-[#161823]/60">{rating}•5</Text>
+        <Text className="font-outfit text-[10px] md:text-xs text-[#161823]/60">{rating}/5</Text>
       </View>
       <Text className="font-outfit text-xs md:text-sm text-[#161823]">{label}</Text>
     </View>
