@@ -264,7 +264,8 @@ export default function ResumeDimension() {
                     accessibilityLabel={`${lifesaverMedicords.name} icon`}
                   />
                   <View className="flex-1">
-                    <Text className="font-outfit text-sm md:text-base font-bold text-[#161823]">Lifesaver Medicords Inc. • Mobile Application Developer</Text>
+                    <Text className="font-outfit text-sm md:text-base font-bold text-[#161823]">Lifesaver Medicords Inc.</Text>
+                    <Text className="font-outfit text-xs md:text-sm text-[#161823]/70">Mobile Application Developer</Text>
                     <Text className="font-outfit text-xs md:text-sm text-[#161823]/60">May 2026 • Aurora Blvd, Cubao, Quezon City</Text>
                     <Text className="mt-1 font-outfit text-xs md:text-sm leading-snug text-[#161823]">
                       {lifesaverMedicords.description}
