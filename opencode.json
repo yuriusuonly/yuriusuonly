@@ -26,6 +26,14 @@
           "Authorization": "Bearer {env:GITHUB_TOKEN}"
         },
         "oauth": false
+      },
+      "expo": {
+        "type": "remote",
+        "url": "https://mcp.expo.dev/mcp",
+        "headers": {
+          "Authorization": "Bearer {env:EXPO_TOKEN}"
+        },
+        "oauth": false
       }
     }
   },
