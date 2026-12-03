@@ -4,12 +4,11 @@
  */
 
 /**
- * Title, description, and version pulled from the `.env` file via `EXPO_PUBLIC_*` vars.
+ * Title and description pulled from the `.env` file via `EXPO_PUBLIC_*` vars.
  *
  * @typedef {object} AppConfig
  * @property {string} [title] App/site title (`EXPO_PUBLIC_TITLE`).
  * @property {string} [description] App/site description (`EXPO_PUBLIC_DESCRIPTION`).
- * @property {string} [version] App version string (`EXPO_PUBLIC_VERSION`).
  */
 
 /**
@@ -19,8 +18,7 @@
  */
 const config = {
   title: process.env.EXPO_PUBLIC_TITLE,
-  description: process.env.EXPO_PUBLIC_DESCRIPTION,
-  version: process.env.EXPO_PUBLIC_VERSION
+  description: process.env.EXPO_PUBLIC_DESCRIPTION
 };
 
 export default config;
