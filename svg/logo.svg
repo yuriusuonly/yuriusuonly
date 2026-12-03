@@ -1,18 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Yuriusu app logo">
-  <!-- Dark background -->
-  <rect width="1024" height="1024" rx="224" fill="#161823"/>
-  <!-- TikTok-style highlighted letter Y -->
-  <g fill-rule="evenodd">
-    <!-- Red highlight -->
-    <path transform="translate(-26 18)"
-          d="M240 220 L390 220 L512 400 L634 220 L784 220 L592 520 L592 800 L432 800 L432 520 Z"
-          fill="#FE2C55"/>
-    <!-- Cyan highlight -->
-    <path transform="translate(26 -18)"
-          d="M240 220 L390 220 L512 400 L634 220 L784 220 L592 520 L592 800 L432 800 L432 520 Z"
-          fill="#25F4EE"/>
-    <!-- White foreground -->
-    <path d="M240 220 L390 220 L512 400 L634 220 L784 220 L592 520 L592 800 L432 800 L432 520 Z"
-          fill="#FFFFFF"/>
-  </g>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M140 140L405 345H619L884 140V650C884 760 830 845 770 900L512 580L254 900C194 845 140 760 140 650V140Z" fill="#757575"/>
+<path d="M140 140L405 345H140V140Z" fill="#757575"/>
+<path d="M436 740H588L512 820L436 740Z" fill="#757575"/>
+<path d="M719 697C753.242 697 781 669.242 781 635C781 600.758 753.242 573 719 573C684.758 573 657 600.758 657 635C657 669.242 684.758 697 719 697Z" fill="#FAFAFA"/>
+<path d="M305 697C339.242 697 367 669.242 367 635C367 600.758 339.242 573 305 573C270.758 573 243 600.758 243 635C243 669.242 270.758 697 305 697Z" fill="#FAFAFA"/>
 </svg>
