@@ -53,6 +53,7 @@ function CornerMark({ dark = false, positionClass = "right-2 top-2" }) {
  * @property {string} description Card description.
  * @property {string} stack Stack line rendered under the description.
  * @property {string} repoUrl GitHub repository URL (GitHub chip).
+ * @property {string} [prototypeUrl] Figma prototype URL; the Prototype chip renders only when set.
  * @property {import("react-native").ImageSourcePropType} icon Card icon asset.
  */
 
@@ -71,7 +72,7 @@ function CornerMark({ dark = false, positionClass = "right-2 top-2" }) {
  * @returns {JSX.Element} A tilting project card with a GitHub link chip.
  */
 function ProjectCard({ project, halfWidth = false }) {
-  const { name, description, stack, repoUrl, icon } = project;
+  const { name, description, stack, repoUrl, prototypeUrl, icon } = project;
 
   /**
    * Open an outbound link (new tab on web, external app on native).
@@ -108,6 +109,16 @@ function ProjectCard({ project, halfWidth = false }) {
             >
               <Text className="font-outfit text-xs md:text-sm font-semibold text-[#161823]">GitHub ↗</Text>
             </Pressable>
+            {prototypeUrl ? (
+              <Pressable
+                accessibilityRole="link"
+                accessibilityLabel={`Open the ${name} prototype`}
+                onPress={() => openLink(prototypeUrl)}
+                className="rounded-full border border-[#161823]/30 bg-white px-4 py-2 active:opacity-80"
+              >
+                <Text className="font-outfit text-xs md:text-sm font-semibold text-[#161823]">Prototype ↗</Text>
+              </Pressable>
+            ) : null}
           </View>
         </View>
       </TiltCard>
