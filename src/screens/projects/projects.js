@@ -95,7 +95,7 @@ function ProjectCard({ project, halfWidth = false }) {
               resizeMode="contain"
               accessibilityLabel={`${name} icon`}
             />
-            <Text className="flex-1 font-outfit text-2xl md:text-3xl font-extrabold leading-none text-[#161823]">{name}</Text>
+            <Text className="flex-1 font-outfit text-2xl md:text-3xl font-extrabold leading-none text-[#25F4EE]">{name}</Text>
           </View>
           <Text className="mt-3 font-outfit text-xs md:text-sm text-[#161823]/70 leading-snug">{description}</Text>
           <Text className="mt-2 font-outfit text-[10px] md:text-xs text-[#161823]/50">{stack}</Text>
