@@ -115,90 +115,42 @@ bun run docker       # full cycle: docker:build && docker:up && docker:logs (sta
 ```text
 ./
 ├── AGENTS.md
-├── .github/
-│   └── workflows/
-│       └── deployment.yml
-├── .agents/
-│   └── skills/
-│       └── <18 GitHub workflow skills>/
-├── README.md
 ├── CONTRIBUTING.md
 ├── DESIGN.md
-├── eas.json
-├── LICENSE.txt
+├── README.md
 ├── app.config.js
 ├── babel.config.js
 ├── metro.config.js
 ├── tailwind.config.js
-├── bunfig.toml
-├── bun.lock
-├── opencode.json
 ├── package.json
-├── skills-lock.json
+├── bun.lock
+├── bunfig.toml
+├── eas.json
+├── opencode.json
+├── Dockerfile
+├── docker-compose.yml
+├── .env
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── deployment.yml
+├── .agents/
+│   └── skills/
 ├── test/
 │   └── main.test.js
-├── docker-compose.yml
-├── Dockerfile
-├── .dockerignore
-├── .env
-├── .gitignore
-├── jpg/
-│   └── avatar.jpg
-├── png/
-│   ├── logo.png
-│   ├── calico-corner-icon.png
-│   ├── cs50x-icon.png
-│   ├── lifesaver-icon.png
-│   └── lcc-icon.png
 ├── src/
 │   ├── main.js
 │   ├── app/
-│   │   ├── _layout.js
-│   │   ├── +html.js
-│   │   ├── +not-found.js
-│   │   ├── index.js
-│   │   ├── api/
-│   │   │   └── health+api.js
-│   │   ├── awards/
-│   │   │   └── index.js
-│   │   ├── career/
-│   │   │   └── index.js
-│   │   ├── projects/
-│   │   │   └── index.js
-│   │   ├── resume/
-│   │   │   └── index.js
-│   │   ├── manifest.json+api.js
-│   │   ├── robots.txt+api.js
-│   │   └── service-worker.js+api.js
 │   ├── components/
-│   │   ├── animated-background.js
-│   │   ├── domain-shell.js
-│   │   ├── list.js
-│   │   └── tilt-card.js
 │   ├── screens/
-│   │   ├── root.js
-│   │   ├── awards/
-│   │   │   ├── awards.js
-│   │   │   └── cs50x.js
-│   │   ├── career/
-│   │   │   ├── career.js
-│   │   │   └── lifesaver-medicords.js
-│   │   ├── projects/
-│   │   │   ├── projects.js
-│   │   │   └── calico-corner.js
-│   │   └── resume/
-│   │       └── resume.js
 │   ├── shared/
-│   │   ├── config.js
-│   │   └── theme.js
 │   ├── stores/
-│   │   └── expansion-store.js
 │   └── stylesheets/
 │       └── global.css
+├── png/
+├── jpg/
 ├── svg/
-│   └── logo.svg
 └── ttf/
-    └── Outfit-VariableFont_wght.ttf
 ```
 
 `babel.config.js`, `metro.config.js`, `tailwind.config.js` are JavaScript toolchain configs (React Native components use JSX inside `.js` files). The codebase is plain JavaScript with JSDoc-typed interfaces — no `tsconfig.json` or `*.d.ts` files are present or required in this JS-only setup. `package.json` scripts call `src/main.js`, a single env-aware wrapper that loads `.env` and spawns each tool; `test/main.test.js` holds its Bun unit tests. `node_modules/`, `build/`, `.expo/`, logs, `.DS_Store` are generated/ignored (see `.gitignore`, `.dockerignore`).
