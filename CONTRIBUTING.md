@@ -143,5 +143,5 @@ flowchart TD
 
 ## Commits & PRs
 - Commit messages use `(new)`, `(fix)`, `(refactor)`, `(chore)`, or `(ui)` followed by a short description whose first letter is uppercase, e.g. `(new) Add env-aware Expo launcher`.
-- Commit automatically as work completes, staging only intentional files (never `.env`). **Never push automatically** — pushes are explicit requests; the push-to-deploy workflow handles deploys, and a manual push uses `bun run git push origin HEAD`.
+- Commit automatically as work completes, staging only intentional files (never `.env`). **Never push automatically** — pushes are explicit requests; the push-to-deploy workflow handles deploys, and a manual push uses `bun run git push origin HEAD`, which first refreshes the `ENV` secret.
 - Keep changes focused; include manual verification steps in commits when relevant.

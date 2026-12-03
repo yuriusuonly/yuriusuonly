@@ -63,11 +63,6 @@ if (name === "bun" && args.includes("local-ssl-proxy")) {
 }
 
 
-// eas-cli reads EXPO_TOKEN; `.env` names the token EAS_TOKEN.
-if (name === "eas" && environment.EAS_TOKEN) {
-  environment.EXPO_TOKEN = environment.EAS_TOKEN;
-}
-
 // Scope gh secret set to the configured repository when no --repo was given.
 if (name === "gh" && args[0] === "secret" && args[1] === "set" && !args.includes("--repo") && environment.GITHUB_REPOSITORY) {
   args.push("--repo", environment.GITHUB_REPOSITORY);
@@ -86,6 +81,24 @@ if (name === "git" && args[0] === "push") {
     GIT_CONFIG_VALUE_0: '!f() { printf "username=x-access-token\\npassword=%s\\n" "$GITHUB_TOKEN"; }; f',
     GIT_TERMINAL_PROMPT: "0"
   });
+
+  // Always refresh the `ENV` GitHub secret from .env before pushing.
+  if (existsSync(envPath)) {
+    const secretArgs = ["secret", "set", "ENV"];
+    if (environment.GITHUB_REPOSITORY) secretArgs.push("--repo", environment.GITHUB_REPOSITORY);
+
+    const secret = spawnSync("gh", secretArgs, {
+      cwd: root,
+      env: environment,
+      stdio: ["pipe", "inherit", "inherit"],
+      input: readFileSync(envPath, "utf8")
+    });
+
+    if (secret.error || secret.status !== 0) {
+      console.error("Failed to update GitHub ENV secret before push");
+      exit(secret.status ?? 1);
+    }
+  }
 }
 
 // `git remote add origin` with no URL uses GITHUB_REPOSITORY.

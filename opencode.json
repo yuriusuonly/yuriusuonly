@@ -31,14 +31,10 @@
         "type": "remote",
         "url": "https://mcp.expo.dev/mcp",
         "headers": {
-          "Authorization": "Bearer {env:EAS_TOKEN}"
+          "Authorization": "Bearer {env:EXPO_TOKEN}"
         },
         "oauth": false
       }
     }
-  },
-  "compaction": {
-    "auto": false,
-    "prune": false
   }
 }
