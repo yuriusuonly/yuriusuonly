@@ -9,7 +9,7 @@
 #   EAS_PROJECT_ID/EAS_PROJECT_SLUG link the project; Expo CLI loads the rest
 #   at export time)
 
-name: Expo Hosting deployment
+name: Deployment
 
 on:
   push:
@@ -21,7 +21,7 @@ permissions:
   contents: read
 
 jobs:
-  expo-deploy:
+  expo:
     runs-on: ubuntu-latest
     steps:
       - name: Check out

@@ -1,7 +1,7 @@
 # Yuriusu
 
 [![CI](https://img.shields.io/github/actions/workflow/status/yuriusuonly/yuriusuonly/ci.yml?label=CI)](https://github.com/yuriusuonly/yuriusuonly/actions/workflows/ci.yml)
-[![Expo Hosting deploy](https://img.shields.io/github/actions/workflow/status/yuriusuonly/yuriusuonly/deploy.yml?branch=portfolio&label=Expo%20Hosting%20deploy)](https://github.com/yuriusuonly/yuriusuonly/tree/portfolio)
+[![Deployment](https://img.shields.io/github/actions/workflow/status/yuriusuonly/yuriusuonly/deployment.yml?branch=portfolio&label=Deployment)](https://github.com/yuriusuonly/yuriusuonly/tree/portfolio)
 [![Expo SDK 58](https://img.shields.io/badge/Expo%20SDK-58-000000?logo=expo&logoColor=white)](https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough.md)
 
 A web-only Expo Router app styled with NativeWind/Tailwind (React Native Web + NativeWind v4 + Tailwind v3, React 19). Static web export with server-rendered API routes; deployable via Expo Hosting (EAS), Bun (expo serve) + local-ssl-proxy for local HTTPS, or Docker. Bun is the only runtime: install, scripts, tests, CI and containers all use it.
@@ -75,7 +75,7 @@ bun run eas:deploy        # exports the web build locally, then deploys build/ t
 ```
 
 - **Pipeline:** `bun run eas:deploy` exports the web build (`bun run expo:build` → `build/`), then runs `eas deploy --non-interactive --prod --export-dir build` via `bun x --bun eas-cli` to upload **only the finished build artifact** and publish it to production Expo Hosting — EAS runs no builds, so the Free plan's CI/CD minutes stay untouched.
-- **Automated:** the GitHub Actions workflow `.github/workflows/deploy.yml` runs on push to `portfolio` (or manual dispatch): it restores `.env` from the `ENV` repository secret, installs with `bun install --frozen-lockfile`, then runs `bun run eas:deploy` — the export runs on the GitHub runner (free for public repositories), and only the artifact is sent to EAS. Nothing is committed or pushed back to the repository. Pushes are manual and explicit: `bun run git push origin HEAD` installs a short-lived credential helper that feeds `$GITHUB_TOKEN` to git over HTTPS — no SSH key is needed, and `HEAD` pushes the checked-out branch to its same-name branch on `origin`. Set the remote once with `bun run git remote add origin` (the wrapper supplies `$GITHUB_REPOSITORY` when no URL is given).
+- **Automated:** the GitHub Actions workflow `.github/workflows/deployment.yml` runs on push to `portfolio` (or manual dispatch): it restores `.env` from the `ENV` repository secret, installs with `bun install --frozen-lockfile`, then runs `bun run eas:deploy` — the export runs on the GitHub runner (free for public repositories), and only the artifact is sent to EAS. Nothing is committed or pushed back to the repository. Pushes are manual and explicit: `bun run git push origin HEAD` installs a short-lived credential helper that feeds `$GITHUB_TOKEN` to git over HTTPS — no SSH key is needed, and `HEAD` pushes the checked-out branch to its same-name branch on `origin`. Set the remote once with `bun run git remote add origin` (the wrapper supplies `$GITHUB_REPOSITORY` when no URL is given).
 - `eas-cli` (invoked via `bun x --bun` by `src/main.js`) authenticates with only the `EAS_TOKEN` access token in `.env` — the wrapper remaps it to the `EXPO_TOKEN` env name `eas-cli` reads (no interactive login — create at expo.dev → Account settings → Access tokens); `app.config.js` supplies the linked project via `extra.eas.projectId` (from `EAS_PROJECT_ID` in `.env` — the config is fully env-derived and cannot be written to by the CLI), and its `slug` comes from `EAS_PROJECT_SLUG` in `.env` (must match the remote EAS project). Because the export runs wherever `eas` runs (GitHub runner or this machine) with `.env` restored, no variables need mirroring in the EAS Dashboard environment.
 - `eas.json` uses `cli.appVersionSource` `remote`, `build.production.autoIncrement`, an internal `development` profile, and `submit.production`; no EAS builds run under the artifact-only pipeline.
 - Keep the EAS GitHub integration disconnected while the GitHub Actions workflow is the push trigger (the workflow file's `on.push` would double-run otherwise).
@@ -118,7 +118,7 @@ bun run docker       # full cycle: docker:build && docker:up && docker:logs (sta
 ├── AGENTS.md
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml
+│       └── deployment.yml
 ├── .agents/
 │   └── skills/
 │       └── <18 GitHub workflow skills>/
