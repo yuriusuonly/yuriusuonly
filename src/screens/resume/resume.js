@@ -293,7 +293,7 @@ export default function ResumeDimension() {
                     <Text className="font-outfit text-sm md:text-base font-bold text-[#161823]">{calicoCorner.name}</Text>
                     <Text className="font-outfit text-xs md:text-sm text-[#161823]/60">{calicoCorner.stack.replace(/ · /g, " • ")}</Text>
                     <Text className="mt-1 font-outfit text-xs md:text-sm leading-snug text-[#161823]">{calicoCorner.description}</Text>
-                    <BulletLinks links={[{ label: "GitHub", url: calicoCorner.repoUrl }]} />
+                    <BulletLinks links={[{ label: "GitHub", url: calicoCorner.repoUrl }, { label: "Prototype", url: calicoCorner.prototypeUrl }]} />
                   </View>
                 </View>
               </SectionRow>
