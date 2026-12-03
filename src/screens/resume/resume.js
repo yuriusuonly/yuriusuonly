@@ -27,18 +27,19 @@ const RESUME_THEME = {
 };
 
 const PRINT_CSS = `
-@page { size: Letter; margin: 0.35in; margin-bottom: 0.35in; }
+@page { size: Letter; margin: 0.35in; margin-top: 0.35in; margin-right: 0.35in; margin-bottom: 0.35in; margin-left: 0.35in; }
 .print-only { display: none !important; }
 @media print {
   html, body, #root, #root > div, #root > div > div { background: #ffffff !important; height: auto !important; overflow: visible !important; }
   .no-print { display: none !important; }
   .print-only { display: flex !important; }
   .resume-paper { box-shadow: none !important; border-radius: 0 !important; max-width: 100% !important; width: 100% !important; padding: 0 !important; }
-  .resume-scroll { overflow: visible !important; height: auto !important; padding-bottom: 0 !important; }
-  .resume-scroll .flex-grow { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+  .resume-scroll { overflow: visible !important; height: auto !important; padding: 0 !important; }
+  .resume-scroll .flex-grow { padding: 0 !important; margin: 0 !important; }
+  .resume-scroll > * { padding-left: 0 !important; padding-right: 0 !important; }
   .resume-scroll .pb-28 { padding-bottom: 0 !important; }
   .resume-scroll .pb-32 { padding-bottom: 0 !important; }
-  .resume-paper { margin-bottom: 0 !important; }
+  .resume-paper { margin: 0 !important; padding: 0 !important; }
   .resume-paper, .resume-paper * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   .resume-paper img { display: inline-block !important; visibility: visible !important; }
   .resume-paper .resume-row, .resume-paper .resume-header { flex-direction: row !important; }
