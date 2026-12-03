@@ -212,7 +212,7 @@ export default function ResumeDimension() {
       <ScrollView className="resume-scroll flex-1" contentContainerStyle={{ flexGrow: 1 }}>
         <View className="flex-grow items-center justify-center p-4 pb-28 md:p-8 md:pb-32">
           <View className="w-full max-w-[816px]">
-            <View className="no-print mb-4 flex-row items-center gap-2">
+            <View className="no-print mb-6 flex-row items-center gap-2 md:mb-10">
               <Text className="text-base" style={{ color: RESUME_THEME.lightColor }}>❖</Text>
               <Text className="font-outfit text-base md:text-lg font-semibold text-white">Resume</Text>
             </View>
