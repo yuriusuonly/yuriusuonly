@@ -62,10 +62,6 @@ if (name === "bun" && args.includes("local-ssl-proxy")) {
   if (!args.includes("--target")) args.push("--target", environment.URL_PORT);
 }
 
-// eas-cli reads EXPO_TOKEN, while .env stores the token as EAS_TOKEN.
-if (name === "eas" && environment.EAS_TOKEN) {
-  environment.EXPO_TOKEN = environment.EAS_TOKEN;
-}
 
 // Scope gh secret set to the configured repository when no --repo was given.
 if (name === "gh" && args[0] === "secret" && args[1] === "set" && !args.includes("--repo") && environment.GITHUB_REPOSITORY) {
