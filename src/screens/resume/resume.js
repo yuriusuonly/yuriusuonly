@@ -2,7 +2,6 @@ import { Image, ScrollView, Text, View } from "react-native";
 import Head from "expo-router/head";
 import DomainShell from "../../components/domain-shell.js";
 import { List, ListItem } from "../../components/list.js";
-import config from "../../shared/config.js";
 import { COLORS } from "../../shared/theme.js";
 import cs50x from "../awards/cs50x.js";
 import lifesaverMedicords from "../career/lifesaver-medicords.js";
