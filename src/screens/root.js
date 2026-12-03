@@ -197,7 +197,7 @@ export default function Index() {
       <ScrollView className="flex-1" contentContainerStyle={{ flexGrow: 1 }}>
         <View className="flex-grow items-center justify-center p-4 md:p-10">
           <View className="w-full max-w-5xl bg-white rounded-[2rem] md:rounded-[2.75rem] p-5 md:p-8 flex-col md:flex-row gap-4 md:gap-6">
-          {/* Left rail: cyan about card */}
+          {/* Left rail: avatar card */}
           <View className="flex-col gap-3 md:gap-4 md:w-[38%]">
             <View className="flex-row items-center gap-2">
               <Text className="text-base text-[#161823]">❖</Text>
@@ -207,7 +207,7 @@ export default function Index() {
               accessibilityRole="button"
               accessibilityLabel="Open the resume"
               onPress={(event) => openDimension("/resume", COLORS.surface, event)}
-              className="relative flex-1 bg-[#25F4EE] rounded-3xl p-5 md:p-6 items-center justify-center active:opacity-95"
+              className="relative flex-1 rounded-3xl border border-[#161823] p-5 md:p-6 items-center justify-center active:opacity-95"
             >
               <CornerMark markClass="border-[#161823]/90" positionClass="right-5 top-5 md:right-6 md:top-6" />
               {/* Avatar photo with dark ring */}
