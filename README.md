@@ -26,7 +26,7 @@ Docs:
 | `URL_PROXY_PORT` | HTTPS port served by `local-ssl-proxy` (locally and in Docker); forwards to `URL_PORT`. |
 | `URL_BASE` | Base URL/path prefix for the app (project-level config value). |
 | `URL_API_BASE` | API base/path value for the project (project-level config value). |
-| `EXPO_TOKEN` | EAS access token consumed by `eas-cli` (invoked via `bun x --bun` by the launcher); create at expo.dev → Account settings → Access tokens; keep secret. |
+| `EAS_TOKEN` | EAS access token consumed by `eas-cli` (invoked via `bun x --bun` by the launcher); create at expo.dev → Account settings → Access tokens; keep secret. |
 | `EAS_PROJECT_ID` | Expo Hosting project id from the EAS project link; consumed by `app.config.js` (`extra.eas.projectId`). |
 | `EAS_PROJECT_SLUG` | Expo/EAS project slug (`yuriusuonly`) — must match the remote project; consumed by `app.config.js` (`expo.slug`). |
 | `GITHUB_REPOSITORY` | Exact HTTPS repository URL (`https://github.com/yuriusuonly/yuriusuonly.git`), injected by `src/main.js` for `gh:secret:set` and `git remote add origin`, and read by the GitHub MCP server. |
@@ -70,12 +70,12 @@ bun run local-ssl-proxy  # proxies https://localhost:$URL_PROXY_PORT -> localhos
 
 ```bash
 bun ./src/main.js eas init # one-time: link the project; paste the printed Project ID into .env (EAS_PROJECT_ID)
-bun run eas:deploy        # exports the web build locally, then deploys build/ to production (EXPO_TOKEN auth)
+bun run eas:deploy        # exports the web build locally, then deploys build/ to production (EAS_TOKEN auth)
 ```
 
 - **Pipeline:** `bun run eas:deploy` exports the web build (`bun run expo:build` → `build/`), then runs `eas deploy --non-interactive --prod --export-dir build` via `bun x --bun eas-cli` to upload **only the finished build artifact** and publish it to production Expo Hosting — EAS runs no builds, so the Free plan's CI/CD minutes stay untouched.
 - **Automated:** the GitHub Actions workflow `.github/workflows/deployment.yml` runs on push to `portfolio` (or manual dispatch): it restores `.env` from the `ENV` repository secret, installs with `bun install --frozen-lockfile`, then runs `bun run eas:deploy` — the export runs on the GitHub runner (free for public repositories), and only the artifact is sent to EAS. Nothing is committed or pushed back to the repository. Pushes are manual and explicit: `bun run git push origin HEAD` installs a short-lived credential helper that feeds `$GITHUB_TOKEN` to git over HTTPS — no SSH key is needed, and `HEAD` pushes the checked-out branch to its same-name branch on `origin`. Set the remote once with `bun run git remote add origin` (the wrapper supplies `$GITHUB_REPOSITORY` when no URL is given).
-- `eas-cli` (invoked via `bun x --bun` by `src/main.js`) authenticates with `EXPO_TOKEN` in `.env` — `eas-cli` reads `EXPO_TOKEN` (no interactive login — create at expo.dev → Account settings → Access tokens); `app.config.js` supplies the linked project via `extra.eas.projectId` (from `EAS_PROJECT_ID` in `.env` — the config is fully env-derived and cannot be written to by the CLI), and its `slug` comes from `EAS_PROJECT_SLUG` in `.env` (must match the remote EAS project). Because the export runs wherever `eas` runs (GitHub runner or this machine) with `.env` restored, no variables need mirroring in the EAS Dashboard environment.
+- `eas-cli` (invoked via `bun x --bun` by `src/main.js`) authenticates with `EAS_TOKEN` in `.env` (mapped to `EXPO_TOKEN` for `eas-cli`) — `eas-cli` reads `EXPO_TOKEN` (no interactive login — create at expo.dev → Account settings → Access tokens); `app.config.js` supplies the linked project via `extra.eas.projectId` (from `EAS_PROJECT_ID` in `.env` — the config is fully env-derived and cannot be written to by the CLI), and its `slug` comes from `EAS_PROJECT_SLUG` in `.env` (must match the remote EAS project). Because the export runs wherever `eas` runs (GitHub runner or this machine) with `.env` restored, no variables need mirroring in the EAS Dashboard environment.
 - `eas.json` uses `cli.appVersionSource` `remote`, `build.production.autoIncrement`, an internal `development` profile, and `submit.production`; no EAS builds run under the artifact-only pipeline.
 - Keep the EAS GitHub integration disconnected while the GitHub Actions workflow is the push trigger (the workflow file's `on.push` would double-run otherwise).
 - The local `web.output: "static"` export still drives the Bun/Docker runtime; hosted API routes would need the `server` output mode on Expo Hosting instead.

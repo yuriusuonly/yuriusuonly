@@ -31,7 +31,7 @@
         "type": "remote",
         "url": "https://mcp.expo.dev/mcp",
         "headers": {
-          "Authorization": "Bearer {env:EXPO_TOKEN}"
+          "Authorization": "Bearer {env:EAS_TOKEN}"
         },
         "oauth": false
       }
