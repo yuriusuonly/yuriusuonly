@@ -85,8 +85,8 @@ function AwardCard({ award, halfWidth = false }) {
   return (
     <View className={`${halfWidth ? "md:w-1/2" : "md:flex-1"}`}>
       <TiltCard style={{ flex: 1 }} maxTilt={9}>
-        <View className="relative h-full flex-1 rounded-2xl bg-[#161823] p-5 md:p-6">
-        <CornerMark positionClass="right-4 top-4 md:right-5 md:top-5" />
+        <View className="relative h-full flex-1 rounded-2xl bg-white p-5 md:p-6">
+        <CornerMark positionClass="right-4 top-4 md:right-5 md:top-5" dark />
         <View className="flex-row items-center gap-3">
           <Image
             source={icon}
@@ -96,8 +96,8 @@ function AwardCard({ award, halfWidth = false }) {
           />
           <Text className="flex-1 font-outfit text-2xl md:text-3xl font-extrabold leading-none text-[#FE2C55]">{name}</Text>
         </View>
-        <Text className="mt-3 font-outfit text-xs md:text-sm text-white/70 leading-snug">{description}</Text>
-        <Text className="mt-2 font-outfit text-[10px] md:text-xs text-white/50">{issuer} · {year}</Text>
+        <Text className="mt-3 font-outfit text-xs md:text-sm text-[#161823]/70 leading-snug">{description}</Text>
+        <Text className="mt-2 font-outfit text-[10px] md:text-xs text-[#161823]/50">{issuer} · {year}</Text>
         <View className="mt-4 flex-row flex-wrap gap-3">
           <Pressable
             accessibilityRole="link"

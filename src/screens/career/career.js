@@ -89,8 +89,8 @@ function CareerCard({ career, halfWidth = false }) {
   return (
     <View className={`${halfWidth ? "md:w-1/2" : "md:flex-1"}`}>
       <TiltCard style={{ flex: 1 }} maxTilt={9}>
-        <View className="relative h-full flex-1 rounded-2xl bg-[#161823] p-5 md:p-6">
-        <CornerMark positionClass="right-4 top-4 md:right-5 md:top-5" />
+        <View className="relative h-full flex-1 rounded-2xl bg-white p-5 md:p-6">
+        <CornerMark positionClass="right-4 top-4 md:right-5 md:top-5" dark />
         <View className="flex-row items-center gap-3">
           <Image
             source={icon}
@@ -98,24 +98,24 @@ function CareerCard({ career, halfWidth = false }) {
             resizeMode="contain"
             accessibilityLabel={`${name} icon`}
           />
-          <Text className="flex-1 font-outfit text-2xl md:text-3xl font-extrabold leading-none text-white">{name}</Text>
+          <Text className="flex-1 font-outfit text-2xl md:text-3xl font-extrabold leading-none text-[#161823]">{name}</Text>
         </View>
-        <Text className="mt-3 font-outfit text-xs md:text-sm text-white/70 leading-snug">{description}</Text>
+        <Text className="mt-3 font-outfit text-xs md:text-sm text-[#161823]/70 leading-snug">{description}</Text>
         <View className="mt-2">
           <List>
             {highlights.map((highlight) => (
-              <ListItem key={highlight} label={highlight} />
+              <ListItem key={highlight} label={highlight} markerClass="text-[#161823]" textClass="text-[#161823]" />
             ))}
           </List>
         </View>
-        <Text className="mt-2 font-outfit text-[10px] md:text-xs text-white/50">{period} · {location}</Text>
+        <Text className="mt-2 font-outfit text-[10px] md:text-xs text-[#161823]/50">{period} · {location}</Text>
         <View className="mt-4 flex-row flex-wrap gap-3">
           {appStoreUrl ? (
             <Pressable
               accessibilityRole="link"
               accessibilityLabel={`Open the ${name} App Store page`}
               onPress={() => openLink(appStoreUrl)}
-              className="rounded-full bg-white px-4 py-2 active:opacity-80"
+              className="rounded-full border border-[#161823]/30 bg-white px-4 py-2 active:opacity-80"
             >
               <Text className="font-outfit text-xs md:text-sm font-semibold text-[#161823]">App Store ↗</Text>
             </Pressable>
@@ -125,7 +125,7 @@ function CareerCard({ career, halfWidth = false }) {
               accessibilityRole="link"
               accessibilityLabel={`Open the ${name} Play Store page`}
               onPress={() => openLink(playStoreUrl)}
-              className="rounded-full bg-white px-4 py-2 active:opacity-80"
+              className="rounded-full border border-[#161823]/30 bg-white px-4 py-2 active:opacity-80"
             >
               <Text className="font-outfit text-xs md:text-sm font-semibold text-[#161823]">Play Store ↗</Text>
             </Pressable>
